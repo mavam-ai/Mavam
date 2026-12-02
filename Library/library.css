@@ -157,3 +157,25 @@ aside{overflow-y:auto}
 .status-icon-gallery thead{background:var(--table-header);font-size:var(--type-length-12);color:var(--muted-foreground)}
 .status-icon-gallery tbody tr+tr>*{border-top:var(--stroke-1) solid var(--border)}
 .status-icon-gallery td{color:var(--status-icon-color)}
+
+.library-home-link { align-self:flex-start; margin:0 var(--spacing-md) var(--spacing-sm); padding:var(--spacing-xs) var(--spacing-md); border-radius:var(--radius-md); font-weight:500 }
+.library-home-link[aria-current="page"] { color:var(--primary) }
+main.home-page { max-width:var(--size-1160); padding:var(--spacing-4xl) clamp(var(--spacing-lg),4vw,var(--spacing-5xl)) var(--spacing-5xl) }
+.welcome-heading h1 { margin:0; font-size:var(--type-length-36); line-height:var(--type-length-40) }
+.welcome-heading p { max-width:56ch; margin:var(--spacing-xs) 0 var(--spacing-lg); color:var(--secondary-foreground); font-size:var(--type-length-16); line-height:var(--type-length-24) }
+.home-page > section { margin-top:var(--spacing-3xl) }
+.home-page h2 { margin-bottom:var(--spacing-md); font-weight:500 }
+.welcome-foundation-links { display:flex; flex-wrap:wrap; gap:var(--spacing-xs) }
+.welcome-foundation-links a { padding:var(--spacing-xs) var(--spacing-md); background:var(--card); border-radius:var(--radius-md); color:var(--foreground) }
+.welcome-foundation-links a:hover { background:var(--accent-strong) }
+.welcome-groups { columns:var(--size-240) 3; column-gap:var(--spacing-2xl); padding:var(--spacing-xl); background:var(--card); border-radius:var(--radius-2xl) }
+.welcome-groups > section { break-inside:avoid; padding-bottom:var(--spacing-xl) }
+.welcome-groups h3 { color:var(--foreground); margin:0 0 var(--spacing-xs) }
+.welcome-groups a { display:block; width:fit-content; max-width:100%; padding:var(--spacing-2xs) 0; color:var(--secondary-foreground) }
+.welcome-groups a[title] { color:var(--muted-foreground) }
+.welcome-groups a:hover { color:var(--primary) }
+@media (max-width:720px) {
+  .library-home-link { padding:var(--spacing-2xs) 0; margin-inline:0 }
+  body:has(main.home-page) #library-search + nav { display:none }
+  main.home-page { padding:var(--spacing-xl) var(--spacing-lg) var(--spacing-3xl) }
+}

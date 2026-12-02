@@ -328,11 +328,43 @@ function showLayout(){
  picker.onchange=grid.onchange=draw;draw();
 }
 
-const pages={"ads-page-states":showAdsPageStates,...catalogPages,...controlPages,skeleton:showSkeletonPage,"split-button":showSplitButtonPage,"alert-banner":showAlertBannerPage,"recommendation-card":showRecommendationPage,...Object.fromEntries(Object.keys(stateExamples).map(id=>[id,renderStatePage])),"sign-in-card":showEntryPage,"organization-chooser":showEntryPage,"entry-form-controls":showEntryPage,"code-input":showCodeInputPage,card:showCardPage,field:showFieldWrapper,"members-roles":showMembersRolesPage,"invite-dialog":showInviteDialogPage,slider:showSliderPage,pagination:showPaginationPage,checkbox:showCheckboxPage,table:showTablePage,"page-shell":showPageShell,tooltip:showTooltipPage,"info-tip":showInfoTipPage,button:showButtonPage,"kpi-tile":showKpiPage,levels:showLevels,motion:showMotion,layout:showLayout,badge:showBadges,'status-badge':()=>showBadges(true),color:showColors,typography:showTypography,'border-radii':showBorderRadii,spacing:showSpacing};
+function showLibraryHome() {
+  toc.replaceChildren();
+  main.innerHTML = `<header class="welcome-heading">
+    <h1>MAVAM Design Library</h1>
+    <p>Explore the foundations, components and interaction patterns used in the Merchant portal and Lender console.</p>
+    <a class="nova-demo" data-variant="Secondary" data-size="32" href="../index.html">Open prototype <span class="chevron" aria-hidden="true"></span></a>
+  </header>
+  <section class="welcome-foundations" aria-labelledby="welcome-foundations-title">
+    <h2 id="welcome-foundations-title">Foundations</h2><div class="welcome-foundation-links"></div>
+  </section>
+  <section aria-labelledby="welcome-components-title">
+    <h2 id="welcome-components-title">Components</h2><div class="welcome-groups"></div>
+  </section>`;
+  const foundations = main.querySelector('.welcome-foundation-links');
+  const groups = main.querySelector('.welcome-groups');
+  let list = foundations;
+  for (const item of document.querySelector('aside nav').children) {
+    if (item.matches('small.component-group-title')) {
+      const group = document.createElement('section');
+      const title = document.createElement('h3');
+      title.textContent = item.textContent;
+      list = document.createElement('div');
+      group.append(title, list);
+      groups.append(group);
+    } else if (item.matches('a[href^="#"]')) {
+      const link = item.cloneNode(true);
+      link.removeAttribute('aria-current');
+      list.append(link);
+    }
+  }
+}
+
+const pages={home:showLibraryHome,"ads-page-states":showAdsPageStates,...catalogPages,...controlPages,skeleton:showSkeletonPage,"split-button":showSplitButtonPage,"alert-banner":showAlertBannerPage,"recommendation-card":showRecommendationPage,...Object.fromEntries(Object.keys(stateExamples).map(id=>[id,renderStatePage])),"sign-in-card":showEntryPage,"organization-chooser":showEntryPage,"entry-form-controls":showEntryPage,"code-input":showCodeInputPage,card:showCardPage,field:showFieldWrapper,"members-roles":showMembersRolesPage,"invite-dialog":showInviteDialogPage,slider:showSliderPage,pagination:showPaginationPage,checkbox:showCheckboxPage,table:showTablePage,"page-shell":showPageShell,tooltip:showTooltipPage,"info-tip":showInfoTipPage,button:showButtonPage,"kpi-tile":showKpiPage,levels:showLevels,motion:showMotion,layout:showLayout,badge:showBadges,'status-badge':()=>showBadges(true),color:showColors,typography:showTypography,'border-radii':showBorderRadii,spacing:showSpacing};
 let current='',timer;function route(){
  if(/^#connect-card\/(states|3)$/.test(location.hash))history.replaceState(history.state,'','#connect-card');
  if(/^#column-picker\/[0-9]+$/.test(location.hash))history.replaceState(history.state,'','#column-picker');
- if(location.hash==='#badge/status')history.replaceState(history.state,'','#status-badge');if(location.hash==='#shadows')history.replaceState(history.state,'','#levels');if(location.hash==='#menu')history.replaceState(history.state,'','#page-shell');const [p,anchor]=location.hash.slice(1).split('/'),page=Object.hasOwn(pages,p)?p:'badge';if(current!==page || page==='table' || page==='alert-banner' || page==='members-roles' || page==='invite-dialog' || Object.hasOwn(stateExamples,page) || page==='field' || page==='page-shell' || page==='card' || page==='entry-form-controls' || page==='code-input'){hideHelpTooltip();current=page;main.className=page+'-page';pages[page]();document.title=main.querySelector('h1').textContent+' · Design system';}const navLinks=Array.from(document.querySelectorAll('aside nav a'));const activeLink=navLinks.find(a=>a.hash===location.hash)||navLinks.find(a=>a.hash==='#'+page);navLinks.forEach(a=>a===activeLink?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(page==='color'){
+ if(location.hash==='#badge/status')history.replaceState(history.state,'','#status-badge');if(location.hash==='#shadows')history.replaceState(history.state,'','#levels');if(location.hash==='#menu')history.replaceState(history.state,'','#page-shell');const [p,anchor]=location.hash.slice(1).split('/'),page=Object.hasOwn(pages,p)?p:(p?'badge':'home');if(current!==page || page==='table' || page==='alert-banner' || page==='members-roles' || page==='invite-dialog' || Object.hasOwn(stateExamples,page) || page==='field' || page==='page-shell' || page==='card' || page==='entry-form-controls' || page==='code-input'){hideHelpTooltip();current=page;main.className=page+'-page';pages[page]();document.title=main.querySelector('h1').textContent+' · Design system';}const navLinks=Array.from(document.querySelectorAll('aside a[href^="#"]'));const activeLink=navLinks.find(a=>a.hash===location.hash)||navLinks.find(a=>a.hash==='#'+page);navLinks.forEach(a=>a===activeLink?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(page==='color'){
  const field=main.querySelector('input[type=search]');let token='';
  if(anchor){try{token=decodeURIComponent(anchor)}catch{token=''}}
  field.dispatchEvent(new CustomEvent('color-route',{detail:token}));
