@@ -1,0 +1,17 @@
+ds-split-button { --split-size:var(--size-32); display:inline-flex; align-items:stretch; vertical-align:middle; position:relative; white-space:nowrap }
+ds-split-button[data-size="28"] { --split-size:var(--size-28) }
+ds-split-button .split-main { display:inline-flex }
+ds-split-button .split-main .nova-demo[data-size][data-variant] { border-start-end-radius:0; border-end-end-radius:0 }
+ds-split-button .split-toggle.nova-demo[data-size][data-variant] { width:var(--split-size); padding:0; border-start-start-radius:0; border-end-start-radius:0; position:relative }
+ds-split-button .split-toggle.nova-demo[data-size] svg { width:var(--size-10); height:var(--size-10) }
+ds-split-button .split-toggle::before { content:""; position:absolute; inset-inline-start:0; top:25%; height:50%; width:var(--stroke-1); background:currentColor; opacity:.35 }
+ds-split-button button:focus-visible { position:relative; z-index:1 }
+ds-split-button [popover] { position:fixed; inset:auto; margin:0; padding:var(--spacing-2xs); min-width:var(--size-144); background:var(--popover); color:var(--popover-foreground); border:var(--stroke-1) solid var(--border); border-radius:var(--radius-md); box-shadow:var(--shadow-3) }
+ds-split-button [role="menuitem"] { display:block; width:100%; height:var(--split-size); padding-inline:var(--spacing-xs); border:0; border-radius:var(--radius-sm); background:transparent; color:inherit; text-align:start; font:400 var(--type-length-14)/var(--type-length-20) Onest,sans-serif; cursor:pointer }
+ds-split-button [role="menuitem"]:is(:hover,:focus) { background:var(--accent) }
+.split-result { color:var(--muted-foreground); margin:var(--spacing-xs) 0 0 }
+.split-result:empty { display:none }
+.split-examples { display:flex; flex-wrap:wrap; align-items:flex-start; gap:var(--spacing-xl) }
+.split-example { display:grid; justify-items:start; gap:var(--spacing-xs) }
+.control-page .split-example h2 { margin:0; font:500 var(--type-length-14)/var(--type-length-20) Onest,Arial,sans-serif }
+.split-example .split-result { margin:0 }

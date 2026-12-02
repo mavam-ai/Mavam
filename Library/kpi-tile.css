@@ -1,0 +1,10 @@
+/* KPI Tile geometry and typography shared by documentation and Ads. */
+.kpi-demo{width:min(100%,var(--size-249));height:var(--size-190);overflow:hidden;background:var(--card);border-radius:var(--radius-2xl);box-shadow:var(--shadow-4);padding-top:var(--spacing-md);position:relative}
+.kpi-demo.compact{height:var(--size-126)}
+.kpi-head{display:flex;align-items:center;width:100%;height:var(--size-24);padding:0 var(--spacing-md);gap:var(--spacing-2xs);font:400 var(--type-length-16)/var(--type-length-24) Onest;letter-spacing:0;color:var(--muted-foreground)}
+.kpi-head>span:first-child,.kpi-number,.kpi-caption{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kpi-head>img{width:var(--size-16);height:var(--size-16)}
+.kpi-change{align-self:flex-start;margin-left:auto;flex:none;height:var(--size-16);padding:0 var(--spacing-6) 0 var(--spacing-3xs);background:var(--destructive);color:var(--primary-foreground);border-radius:var(--radius-sm);font:500 var(--type-length-10)/var(--type-length-16) Onest}
+.kpi-number{margin:var(--spacing-md) var(--spacing-md) var(--spacing-3xs);font:400 var(--type-length-36)/var(--type-length-40) Onest;letter-spacing:calc(-1 * var(--type-tracking-1))}
+.kpi-caption{margin:0 var(--spacing-md);font:400 var(--type-length-12)/var(--type-length-16) Onest;color:var(--muted-foreground)}
+.kpi-spark{position:absolute;top:var(--spacing-130);left:0;width:100%;height:var(--size-64)}

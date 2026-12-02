@@ -1,0 +1,225 @@
+@import url("heading-navigation.css");
+/* Use the portal's phone navigation strip above the embedded module. */
+@media(max-width:420px){
+  .f0:has(#merchant-screen:not([hidden]))>.portal-sidebar:not(.expanded){position:absolute;inset:0 0 auto;width:100%;height:var(--size-44)}
+  .f0:has(#merchant-screen:not([hidden]))>.portal-sidebar:not(.expanded) .identity{height:var(--size-44);padding:var(--spacing-6) var(--spacing-sm);flex-direction:row;justify-content:space-between}
+  .f0:has(#merchant-screen:not([hidden]))>.portal-sidebar:not(.expanded) :is(.nav-scroll,.sidebar-footer,.demo-note){display:none}
+  .f0:has(#merchant-screen:not([hidden]))>main{margin-left:0;padding-top:var(--size-44)}
+  #merchant-screen:not([hidden]){height:calc(100dvh - var(--size-44))!important;display:block}
+}
+
+/* Reserve a single row for Ad sets controls. Extra active filters scroll inside their own group. */
+#campaign-list[data-level="ad-sets"] .cl-head {container-type:inline-size}
+#campaign-list[data-level="ad-sets"] .cl-tools {
+  flex-wrap:nowrap;
+  white-space:nowrap;
+}
+#campaign-list[data-level="ad-sets"] :is(#cl-providers,.cl-tools-right,.cl-popup-wrap) {flex:none;flex-wrap:nowrap}
+#campaign-list[data-level="ad-sets"] #cl-chips {
+  min-width:0;
+  flex-wrap:nowrap;
+  overflow-x:auto;
+  scrollbar-width:thin;
+}
+#campaign-list[data-level="ad-sets"] #cl-chips button {flex:none}
+#campaign-list[data-level="ad-sets"] #cl-chips [data-remove="campaign"] {
+  flex:0 1 auto;
+  max-width:var(--size-208);
+  min-width:var(--size-128);
+}
+#campaign-list[data-level="ad-sets"] #cl-chips .chip-value {min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#campaign-list[data-level="ad-sets"] #cl-chips :is(.chip-label,.chip-close) {flex:none}
+
+@container (max-width:1090px) {
+  #campaign-list[data-level="ad-sets"] #cl-search {width:var(--size-120)}
+  #campaign-list[data-level="ad-sets"] #cl-providers button[data-source]:not([data-source=""]) {
+    width:var(--size-32);padding:0;justify-content:center;gap:0;font-size:0;
+  }
+}
+@container (max-width:820px) {
+  #campaign-list[data-level="ad-sets"] .cl-tools {gap:var(--spacing-2xs)}
+  #campaign-list[data-level="ad-sets"] :is(#cl-filter-btn,#cl-columns-btn,#cl-chips [data-remove="all"]) {
+    width:var(--size-28);padding:0;gap:0;justify-content:center;font-size:0;
+  }
+  #campaign-list[data-level="ad-sets"] #cl-providers button:first-child {width:var(--size-32);padding-inline:0}
+  #campaign-list[data-level="ad-sets"] #cl-chips [data-remove="campaign"] {min-width:var(--size-48)}
+  #campaign-list[data-level="ad-sets"] [data-remove="campaign"] .chip-label {display:none}
+  #campaign-list[data-level="ad-sets"] #cl-search {width:var(--size-80);padding-right:var(--spacing-xs)}
+  #campaign-list[data-level="ad-sets"] #cl-search-wrap:has(#cl-search-reset:not([hidden])) input {padding-right:var(--spacing-xl)}
+}
+.cl-platform-picker {display:none}
+@container (max-width:500px) {
+  #campaign-list[data-level="ad-sets"] #cl-providers button {display:none}
+  #cl-providers .cl-platform-picker {
+    display:flex;align-items:center;justify-content:center;gap:var(--spacing-2xs);
+    padding-inline:var(--spacing-xs);height:var(--size-28);min-width:var(--size-48);
+    position:relative;color:var(--foreground);
+  }
+  .cl-platform-picker::after {
+    content:"";width:var(--size-6);height:var(--size-6);
+    border:solid currentColor;border-width:0 var(--stroke-1) var(--stroke-1) 0;
+    transform:translateY(-25%) rotate(45deg);
+  }
+  .cl-platform-picker img {width:var(--size-16);height:var(--size-16);object-fit:contain}
+  .cl-platform-picker select {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+  .cl-platform-picker:has(select:focus-visible) {outline:var(--stroke-2) solid var(--ring);border-radius:var(--radius-full)}
+}
+#campaign-list[data-level="ad-sets"] #cl-chips:has(> :nth-child(3)) [data-remove="all"] {
+  width:var(--size-32);padding:0;gap:0;justify-content:center;font-size:0;
+}
+@container (max-width:350px) {
+  #campaign-list[data-level="ad-sets"] .cl-tools,
+  #campaign-list[data-level="ad-sets"] :is(.cl-tools-right,#cl-chips) {gap:var(--spacing-3xs)}
+  #campaign-list[data-level="ad-sets"] #cl-search {width:var(--size-64)}
+}
+
+#ads-report .analytics-toolbar {
+  container-type:inline-size;flex-wrap:nowrap;min-width:0;align-items:center;
+}
+.analytics-toolbar .kit-segments,.analytics-toolbar [data-save] {flex:none;white-space:nowrap}
+.analytics-toolbar .analytics-filters-trigger {display:none}
+.analytics-toolbar #analytics-filters,
+.analytics-toolbar #report-saved {display:flex;min-width:0;align-items:center;gap:var(--spacing-xs);flex-wrap:nowrap}
+.analytics-toolbar #analytics-filters {flex:0 1 auto}
+.analytics-toolbar .trend-filter {min-width:0;max-width:var(--size-240)}
+.analytics-toolbar .nova-filter-button {max-width:100%;min-width:0}
+.analytics-toolbar .nova-caption {flex:none;white-space:nowrap}
+.analytics-toolbar .nova-caption + span {display:block;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#report-saved-view-list {max-width:min(var(--size-360),calc(100vw - var(--spacing-lg)))}
+#report-saved-view-list .nova-option {min-width:0;white-space:normal;overflow-wrap:anywhere}
+.saved-view-row {display:flex;align-items:center;padding-inline-end:var(--spacing-2xs);border-radius:var(--radius-sm)}
+.saved-view-row:is(:hover,:has(:focus-visible)) {background:var(--accent)}
+.saved-view-delete {display:grid;place-items:center;flex:none;width:var(--size-28);height:var(--size-28);border-radius:var(--radius-md);color:var(--muted-foreground);opacity:0;pointer-events:none}
+.saved-view-row:is(:hover,:has(:focus-visible)) .saved-view-delete {opacity:1;pointer-events:auto}
+.saved-view-delete:is(:hover,:focus-visible) {color:var(--destructive)}
+@media(hover:none){.saved-view-row .saved-view-delete {opacity:1;pointer-events:auto}}
+.analytics-toolbar:has(#analytics-filters[popover]) .analytics-filters-trigger {display:inline-flex;align-items:center;gap:var(--spacing-2xs)}
+.analytics-toolbar #analytics-filters[popover]:not(:popover-open) {display:none}
+.analytics-toolbar #analytics-filters:popover-open {
+  position:fixed;inset:auto;margin:0;top:calc(anchor(bottom) + var(--spacing-2xs));
+  left:clamp(var(--spacing-xs),anchor(left),100vw - var(--size-240) - var(--spacing-xs));
+  width:var(--size-240);display:grid;gap:var(--spacing-xs);padding:var(--spacing-sm);
+  background:var(--popover);border:var(--stroke-1) solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-3);
+}
+.analytics-toolbar #analytics-filters:popover-open .trend-filter {width:100%;max-width:100%}
+#ads-report .analytics-toolbar #analytics-filters:popover-open .nova-filter-button {width:100%}
+@container (max-width:560px) {
+  .analytics-toolbar .analytics-filters-trigger span,.analytics-toolbar #report-saved .nova-caption {display:none}
+  .analytics-toolbar [data-save] {font-size:0;gap:0;padding:var(--spacing-xs)}
+  .analytics-toolbar #report-saved {flex:1}
+  .analytics-toolbar #report-saved .trend-filter {min-width:0;flex:0 1 auto}
+}
+.analytics-toolbar [role=tab] svg {display:none}
+@container (max-width:560px) {
+  #ads-report .analytics-toolbar :is([data-save],.analytics-filters-trigger) {
+    width:var(--size-32);min-width:var(--size-32);padding:0;justify-content:center;gap:0;font-size:0;
+  }
+}
+@container (max-width:340px) {
+  #ads-report .analytics-toolbar {gap:var(--spacing-2xs)}
+  .analytics-toolbar [role=tab] span {display:none}
+  .analytics-toolbar [role=tab] svg {display:block}
+  .analytics-toolbar [role=tab] {min-width:var(--size-28);justify-content:center}
+}
+
+/* Shared by the Ads toolbars and their live library examples. */
+:is(#cl-filter-btn, #pw-filter-btn, button[data-save]):enabled:is(:hover, [aria-expanded="true"]) {
+  background-color: color-mix(in srgb, var(--primary) 15%, transparent);
+}
+
+.analytics-report-content {display:block;width:100%;height:70vh;min-width:0;border:0;background:var(--background)}
+#analytics-report-panel {min-width:0}
+.analytics-toolbar #report-saved [hidden] {display:none}
+@container (max-width:455px) {
+  .analytics-toolbar [role=tab] span {display:none}
+  .analytics-toolbar [role=tab] svg {display:block}
+  .analytics-toolbar [role=tab] {min-width:var(--size-28);justify-content:center}
+}
+@container (min-width:1050px) {
+  .analytics-toolbar #analytics-filters {flex:1}
+  .analytics-toolbar .trend-filter:has(:is(#report-level,#report-by)) {flex:none}
+  .analytics-toolbar .trend-filter:has(#report-entity) {flex:1;min-width:0}
+  .analytics-toolbar #report-saved {flex:0 1 auto}
+}
+#analytics-filters button[hidden] {display:none}
+
+/* A disabled pager control keeps its resting surface and icon under the pointer. */
+:is(.cl-page-nav,.pw-pagination,.ds-page-nav) button:disabled {pointer-events:none}
+:is(.cl-pager,.pw-pagination,.ds-pager) .pager-size-button:disabled {color:var(--foreground);background-color:var(--input-background);border-color:var(--input);filter:none;opacity:.5;pointer-events:none;cursor:default}
+
+/* Settings uses the same secondary surface and inset rows as an Action list. */
+.settings-heading,.settings-list > header {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:var(--spacing-2xs) var(--spacing-sm);
+}
+#settings-page .settings-heading h1,#settings-page .settings-list h2 {margin:0}
+.settings-heading > p,.settings-list > header > p {grid-column:1/-1;margin:0;color:var(--muted-foreground)}
+.settings-actions {display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-xs)}
+.settings-actions .settings-count {
+  display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;
+  min-width:var(--size-16);height:var(--size-16);padding:0 var(--spacing-2xs);border-radius:var(--radius-full);
+  background:var(--card);color:var(--secondary-foreground);font-size:var(--type-length-10);line-height:var(--type-length-14);
+}
+#settings-page .nova-demo {margin:0;text-decoration:none;white-space:nowrap}
+#settings-verify[data-variant=Link] {color:var(--primary);background:transparent}
+#settings-verify[data-variant=Link]:is(:hover,:active):not(:focus-visible) {color:var(--primary-strong);filter:none}
+.settings-list {min-width:0;padding:0 var(--spacing-2xs) var(--spacing-2xs);border-radius:var(--radius-3xl);background:var(--secondary)}
+.settings-list > header {padding:var(--spacing-sm) var(--spacing-md);align-items:center}
+.settings-list h2 img {width:var(--size-16);height:var(--size-16)}
+#settings-page .settings-list dl {display:block;margin:0;overflow:hidden;border-radius:var(--radius-xl)}
+.settings-list dl > div {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:start;gap:var(--spacing-sm);
+  padding:var(--spacing-sm) var(--spacing-md);background:var(--card)}
+.settings-list dl > div + div {margin-top:var(--stroke-1)}
+.settings-list dt {color:var(--secondary-foreground)}
+.settings-list dd {color:var(--foreground)}
+#settings-page .settings-dialog {box-sizing:border-box;width:min(var(--size-480),calc(100% - var(--spacing-2xl)));margin:auto;
+  border:0;border-radius:var(--radius-2xl);padding:var(--spacing-xl);color:var(--foreground);background:var(--popover);box-shadow:var(--shadow-4)}
+#settings-page .settings-dialog::backdrop {background:var(--paint-rgb-28-29-32-45)}
+#settings-page .settings-dialog h2 {margin:0 0 var(--spacing-xs)}
+#settings-page .settings-dialog p {margin:0;color:var(--secondary-foreground)}
+#settings-page .settings-dialog .settings-actions {margin-top:var(--spacing-xl);justify-content:flex-end}
+@media(max-width:720px){
+  .settings-heading {grid-template-columns:minmax(0,1fr)}
+  .settings-heading > .settings-actions {grid-row:3;margin-top:var(--spacing-xs)}
+  #settings-page .settings-grid > * {grid-column:1/-1}
+}
+
+#ads-report .analytics-levels {height:auto;align-items:flex-end;gap:var(--spacing-xs);margin-block-end:var(--spacing-md)}
+#ads-report .analytics-levels a {width:auto;color:var(--secondary-foreground)}
+#ads-report .analytics-levels a:is(:hover,:focus-visible) {color:var(--foreground)}
+#ads-report .analytics-levels a[aria-current="page"] {color:var(--primary)}
+#ads-report .analytics-levels a[aria-current="page"]::after {background:currentColor}
+.analytics-levels small {color:var(--muted-foreground);white-space:nowrap;align-self:flex-start}
+.analytics-levels small img {width:var(--size-16);height:var(--size-16)}
+#ads-report .analytics-main-controls {min-width:0;margin-bottom:var(--spacing-3xl)}
+.analytics-main-controls .kit-segments,.analytics-main-controls [data-save] {flex:none;white-space:nowrap}
+.analytics-main-controls .trend-filter {min-width:0;max-width:var(--size-240)}
+.analytics-main-controls #report-saved {min-width:0;max-width:100%}
+#ads-report #report-saved .trend-filter {width:fit-content;max-width:calc(var(--size-208) * 1.5);min-width:0}
+#ads-report .analytics-main-controls .trend-filter:has(#report-entity[aria-label="Account"]) {width:max-content;max-width:100%}
+.analytics-main-controls #report-saved [hidden] {display:none}
+.analytics-main-controls .nova-filter-button {min-width:0;max-width:100%}
+.analytics-main-controls .nova-caption {white-space:nowrap;flex:none}
+.analytics-main-controls .nova-caption + span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:700px){
+  #ads-report .analytics-levels {flex-direction:column-reverse;align-items:flex-start}
+  .analytics-levels nav {column-gap:var(--spacing-md)}
+}
+@media(min-width:960px){
+  #ads-report .analytics-main-controls {flex-wrap:nowrap}
+  .analytics-main-controls .trend-filter:has(#report-entity[aria-label="Campaign"]) {flex:0 1 var(--size-240)}
+  .analytics-main-controls #report-saved {flex-wrap:nowrap}
+}
+@media(max-width:420px){
+  .analytics-levels nav {width:100%;gap:var(--spacing-xs);flex-wrap:wrap}
+  .analytics-levels small {height:auto;white-space:normal}
+}
+
+#analytics-report-panel .analytics-report-content {
+  margin-inline:calc(-1 * var(--size-3));
+  width:calc(100% + 2 * var(--size-3));
+}
+
+#analytics-report-panel.analytics-overview .analytics-report-content {
+  margin-inline:calc(-1 * var(--spacing-3xl));
+  width:calc(100% + 2 * var(--spacing-3xl));
+}

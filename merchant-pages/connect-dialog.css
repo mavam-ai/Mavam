@@ -1,0 +1,39 @@
+html.directory-connect,html.directory-connect body{background:transparent}
+.directory-connect #main{padding:0}
+.provider-connect-dialog[data-slot=dialog-content]{width:min(var(--size-480),calc(100% - var(--spacing-xl)));max-width:none;gap:var(--spacing-lg)}
+.provider-connect-dialog [data-slot=dialog-header]{display:flex;align-items:center;flex-direction:row;gap:var(--spacing-sm);padding-right:var(--spacing-lg);text-align:left}
+.provider-connect-dialog [data-slot=dialog-header]>:first-child{flex:none;background:var(--secondary);border-radius:var(--radius-md)}
+.provider-connect-dialog [data-slot=dialog-title]{font:500 var(--type-length-18)/var(--type-length-24) var(--font-sans)}
+.provider-connect-dialog [data-slot=dialog-description],.connect-note,.connect-success p{color:var(--muted-foreground);font:400 var(--type-length-14)/var(--type-length-20) var(--font-sans)}
+.provider-connect-dialog .connect-step{display:grid;gap:var(--spacing-sm);min-width:0;outline:none}
+.connect-step fieldset,.connect-progress,.connect-scopes,.connect-success{display:grid;gap:var(--spacing-xs);min-width:0}
+.connect-step legend{margin-bottom:var(--spacing-xs);font-weight:500}
+.connect-account-list{display:grid;gap:var(--spacing-sm);padding:var(--spacing-sm);border-radius:var(--radius-2xl);background:var(--background)}
+.connect-account{position:relative;isolation:isolate;display:flex;align-items:center;gap:var(--spacing-sm);min-width:0;min-height:calc(var(--size-36) * 2);padding:var(--spacing-sm) var(--spacing-md) var(--spacing-sm) var(--spacing-xl);border-radius:var(--radius-xl);cursor:pointer;background:var(--card);box-shadow:var(--shadow-4)}
+.connect-account-avatar{display:grid;place-items:center;flex:none;width:var(--size-32);height:var(--size-32);border-radius:var(--radius-full);background:color-mix(in srgb,var(--primary) 15%,var(--card));color:var(--primary);font-size:var(--type-length-10);font-weight:500}
+.connect-account-copy{flex:1;min-width:0;overflow-wrap:anywhere}
+.connect-account-copy strong{display:block;color:var(--foreground);font:500 var(--type-length-14)/var(--type-length-20) var(--font-sans)}
+.connect-account-copy small{display:block;color:var(--muted-foreground);font:400 var(--type-length-12)/var(--type-length-16) var(--font-sans)}
+.connect-account .ds-radio{flex:none}
+@media(hover:hover){
+  .connect-account:hover:not(:focus-within)::before{content:"";position:absolute;inset:var(--spacing-2xs);z-index:-1;pointer-events:none;border-radius:var(--radius-12);background:color-mix(in srgb,var(--primary) 7%,var(--card))}
+}
+.connect-scopes{padding:var(--spacing-sm);border-radius:var(--radius-md)}
+.connect-scopes{background:var(--secondary)}.connect-scopes code{overflow-wrap:anywhere}
+.connect-scopes li,.connect-progress li{display:flex;align-items:center;gap:var(--spacing-xs)}
+.connect-scopes svg,.connect-progress svg,.connect-progress li>span{width:var(--size-16);height:var(--size-16);flex:none}
+.connect-step svg{color:var(--badge-success-foreground-secondary)}
+.connect-progress [data-phase=complete],.connect-progress [data-phase=pending]{color:var(--muted-foreground)}
+.connect-progress li>span{border:var(--stroke-1) solid var(--border);border-radius:var(--radius-full)}
+.connect-progress [data-phase=current]>span{border-color:var(--input);border-top-color:var(--primary);animation:connect-spin .8s linear infinite}
+@keyframes connect-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.connect-progress [data-phase=current]>span{animation:none}}
+.connect-success{justify-items:center;text-align:center;padding:var(--spacing-md);border-radius:var(--radius-2xl);background:var(--background)}
+.connect-success svg{width:var(--size-36);height:var(--size-36);border:var(--stroke-2) solid currentColor;border-radius:var(--radius-full);padding:var(--spacing-2xs)}
+.connect-success strong{font-weight:500}
+
+.provider-connect-dialog [data-logo-key="grab"]{width:var(--size-80);height:var(--size-80)}
+.provider-connect-dialog [data-slot=dialog-footer]:has(.connect-demo-note){flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.connect-demo-note{display:inline-flex;align-items:center;gap:var(--spacing-2xs);margin-inline-end:auto;padding:0;min-height:var(--size-24);background:transparent;color:var(--muted-foreground);font:400 var(--type-length-12)/var(--type-length-16) var(--font-sans);cursor:help}
+.connect-demo-note .help-trigger{pointer-events:none}
+.connect-demo-note:is(:hover,:focus-visible) .help-trigger{color:var(--muted-foreground)}

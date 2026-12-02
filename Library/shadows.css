@@ -1,0 +1,6 @@
+:root {
+  --shadow-1: 0px 1px 3px 0px var(--shadow-1-color, rgb(28 29 32 / 10%)), 0px 1px 2px -1px var(--shadow-1-color, rgb(28 29 32 / 10%));
+  --shadow-2: 0px 4px 6px -1px var(--shadow-2-color, rgb(28 29 32 / 10%)), 0px 2px 4px -2px var(--shadow-2-color, rgb(28 29 32 / 10%));
+  --shadow-3: 0px 10px 15px -3px var(--shadow-3-color, rgb(28 29 32 / 10%)), 0px 4px 6px -4px var(--shadow-3-color, rgb(28 29 32 / 10%));
+  --shadow-4: 0px 15px 40px 0px var(--shadow-4-color, rgb(8 20 55 / 6%));
+}
