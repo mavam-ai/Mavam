@@ -1,0 +1,13 @@
+html.catalog-specimen body > aside,
+html.catalog-specimen #toc,
+html.catalog-specimen #main > h1:first-of-type {
+  display: none !important;
+}
+html.catalog-specimen #main {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: var(--spacing-xl);
+}

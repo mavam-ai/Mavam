@@ -1,0 +1,58 @@
+/* Data rows only. The selection gutter precedes the first data column. */
+:is(table[data-slot=table], .ds-table, .cl-table, .entity-table, .pw-table, .invite-team-table) > tbody > tr,
+[data-name="Table"] [data-provider][data-name="Row"] {
+  --table-body-ink:var(--secondary-foreground);
+
+  > :first-child,
+  > :is(.check-col,.cl-check):first-child + *,
+  > :first-child:has(:is(input[type=checkbox],[role=checkbox])) + * {
+    --table-body-ink:var(--foreground);
+  }
+
+  > :is(td,th,[data-name="Basic Table Cell - Nova"]):not([colspan]) {
+    color:var(--table-body-ink);
+    font-weight:400;
+
+    :is(b,strong,span,div,p,time,small,code,a,button) {
+      font-weight:400;
+    }
+    :is(b,strong,span,div,p,time,small,code):not(:where(
+      a *,button *,svg *,[data-slot=badge],[data-slot=badge] *,
+      .badge,.badge *,.cl-status,.cl-status *,.pw-status,.pw-status *,
+      .invite-initials,.invite-role,[role=tooltip],[role=tooltip] *
+    )) {
+      color:var(--table-body-ink);
+    }
+  }
+
+  :is(a[href],.cl-name,.pw-campaign-name,[data-testid^="folder-open-"],[data-testid^="doc-folder-"]) {
+    text-decoration:var(--table-link-decoration,none) !important;
+  }
+  &:hover :is(a[href],.cl-name,.pw-campaign-name,[data-testid^="folder-open-"],[data-testid^="doc-folder-"]):not([data-slot=button]) {
+    color:var(--table-link-row-hover,var(--primary)) !important;
+  }
+}
+
+/* Folder rows have an empty selection gutter. Identify it from the header. */
+table:has(> thead > tr > :first-child :is(input[type=checkbox],[role=checkbox])) > tbody > tr > :nth-child(2) {
+  --table-body-ink:var(--foreground);
+}
+
+:is(.entity-table,.cl-table,.pw-table,.ds-table,[data-slot=table]) tbody tr:not(:hover) :is(.campaign-details,.source-account,.pw-campaign-name,[data-testid^="folder-open-"],[data-testid^="doc-folder-"]),
+[data-name="Table"] [data-provider]:not(:hover) .provider-link {
+  color:var(--table-body-ink);
+}
+
+#campaign-list .cl-table tbody small {
+  --table-link-row-hover:var(--foreground);
+  color:var(--muted-foreground);
+}
+#campaign-list .cl-table tbody small a[href] {color:inherit}
+#campaign-list .cl-table tbody small a[href]:hover {--table-link-decoration:underline}
+
+:is(thead,[data-name="Header"])[data-viewport-sticky] {
+  position:sticky;
+  top:var(--table-sticky-top,0px);
+  z-index:5;
+  background-color:var(--table-header);
+}

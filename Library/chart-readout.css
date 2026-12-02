@@ -1,0 +1,6 @@
+.trend-tip { position: fixed; z-index: 20; min-width: var(--size-146); max-width: calc(100vw - var(--size-16)); padding: var(--spacing-11) var(--spacing-sm); border-radius: var(--radius-md); border: var(--stroke-1) solid light-dark(var(--border),var(--paint-444651)); background: var(--card); color: var(--foreground); box-shadow: var(--shadow-2); font: 400 var(--type-length-12)/var(--type-length-16) Onest, sans-serif; pointer-events: none; }
+:is(.provider-trend, .table-trend) { cursor: crosshair; touch-action: pan-x pan-y; }
+:is(.provider-trend, .table-trend) svg { display: block; width: 100%; height: 100%; }
+.trend-tip.compact { min-width: 0; padding: var(--spacing-5) var(--spacing-9); font-size: var(--type-length-12); line-height: var(--type-length-16); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.trend-tip.compact b { font-weight: 500; }
+.trend-tip[hidden] { display: none; }
