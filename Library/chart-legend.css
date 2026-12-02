@@ -1,6 +1,0 @@
-.trend-key { display: flex; align-items: center; gap: var(--spacing-xs); color: light-dark(var(--muted-foreground),var(--paint-abaebc)); }
-.trend-swatch { width: var(--size-8); height: var(--size-8); flex: none; border-radius: var(--radius-2); background: var(--series); }
-.trend-legend { display: flex; flex-wrap: wrap; gap: var(--spacing-6) var(--spacing-md); color: light-dark(var(--muted-foreground),var(--paint-abaebc)); font-size: var(--type-length-14); line-height: var(--type-length-20); }
-@media(max-width:650px) {
-  .trend-legend { font-size: var(--type-length-12); }
-}
