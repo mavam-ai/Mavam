@@ -1,0 +1,16 @@
+.parent-breadcrumb .ads-crumb {
+  display:flex;
+  align-items:center;
+  width:fit-content;
+  gap:var(--spacing-2xs);
+  font:400 var(--type-length-14)/var(--type-length-20) Onest,sans-serif;
+  color:light-dark(var(--muted-foreground),var(--paint-abaebc));
+  text-decoration:none;
+}
+.parent-breadcrumb .ads-crumb svg {display:block;flex:none}
+.parent-breadcrumb .ads-crumb:hover {color:light-dark(var(--foreground),var(--paint-f1f1f5))}
+.parent-breadcrumb .ads-crumb:focus-visible {
+  outline:var(--stroke-1) solid transparent !important;
+  outline-offset:0 !important;
+  box-shadow:0 0 0 var(--size-1) var(--focus-stroke,var(--ring)),0 0 0 var(--size-3) var(--focus-halo,var(--color-blue-200)) !important;
+}

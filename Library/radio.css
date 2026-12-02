@@ -1,0 +1,9 @@
+.ds-radio { appearance:none; display:inline-grid; place-content:center; margin:0; padding:0; width:var(--size-16); height:var(--size-16); border-radius:var(--radius-full); border:var(--stroke-1) solid var(--input); vertical-align:middle; }
+.ds-radio:checked { border-color:transparent; background:var(--primary); }
+.ds-radio:checked::before { content:''; width:var(--size-8); height:var(--size-8); border-radius:var(--radius-full); background:var(--card); }
+.ds-radio:disabled { opacity:.5; }
+.ds-radio:disabled:checked { opacity:.3; }
+.ds-radio:is(:hover,[data-state="Hover"]):where(:enabled:not(:checked,:root[data-choice-keyboard] :focus-visible,[data-state="Focus"],[aria-invalid="true"])),
+:is(.choice-options,.team-role-matrix) label:hover .ds-radio:where(:enabled:not(:checked,:root[data-choice-keyboard] :focus-visible)) { border-color:var(--input-strong); }
+.ds-radio:enabled:checked:is(:hover,[data-state="Hover"]):where(:not(:root[data-choice-keyboard] :focus-visible,[data-state="Focus"],[aria-invalid="true"])),
+:is(.choice-options,.team-role-matrix) label:hover .ds-radio:enabled:checked:not(:root[data-choice-keyboard] :focus-visible) { background-color:var(--primary-strong); }

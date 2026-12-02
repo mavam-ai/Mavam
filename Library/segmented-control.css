@@ -1,0 +1,35 @@
+.kit-segments {
+  display:inline-flex;
+  align-items:stretch;
+  height:var(--segment-height,var(--size-32));
+  background:var(--secondary);
+  padding:var(--spacing-3xs);
+  border-radius:var(--radius-md);
+}
+.kit-segments :is(button,a) {
+  display:flex;
+  align-items:center;
+  gap:var(--spacing-6);
+  padding:0 var(--spacing-xs);
+  border-radius:var(--radius-sm);
+  font-weight:400;
+  color:var(--secondary-foreground);
+  text-decoration:none;
+}
+.kit-segments :is(button,a):hover {color:var(--foreground)}
+.kit-segments :is([aria-pressed=true],[aria-selected=true],[aria-current=page]) {
+  background:var(--color-white);
+  color:var(--foreground);
+  box-shadow:var(--shadow-1);
+}
+.kit-segments.pill,.kit-segments.pill :is(button,a) {border-radius:var(--radius-full)}
+.kit-segments :is(img,svg) {width:var(--size-12);height:var(--size-12);flex:none}
+.kit-segments svg {
+  fill:none;
+  stroke:currentColor;
+  stroke-width:var(--stroke-1-25);
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.kit-segments svg :is(path,rect,line,circle,ellipse,polygon,polyline) {vector-effect:non-scaling-stroke}
+.kit-segments svg[hidden] {display:none}

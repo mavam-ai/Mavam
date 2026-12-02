@@ -1,0 +1,539 @@
+{
+  "button": {
+    "name": "Button",
+    "exports": [
+      "Button"
+    ],
+    "group": "Buttons"
+  },
+  "split-button": {
+    "name": "Split button",
+    "exports": [
+      "SplitButton"
+    ],
+    "group": "Buttons"
+  },
+  "field": {
+    "name": "Field wrapper",
+    "exports": [
+      "FieldWrapper",
+      "TextInput"
+    ],
+    "group": "Form controls with validation"
+  },
+  "input": {
+    "name": "Input",
+    "exports": [
+      "TextInput"
+    ],
+    "group": "Form controls with validation"
+  },
+  "code-input": {
+    "name": "Code input",
+    "exports": [
+      "CodeInput"
+    ],
+    "group": "Form controls with validation"
+  },
+  "textarea": {
+    "name": "Textarea",
+    "exports": [
+      "Textarea"
+    ],
+    "group": "Form controls with validation"
+  },
+  "select": {
+    "name": "Select",
+    "exports": [
+      "SelectField"
+    ],
+    "group": "Form controls with validation"
+  },
+  "checkbox": {
+    "name": "Checkbox",
+    "exports": [
+      "Checkbox"
+    ],
+    "group": "Form controls with validation"
+  },
+  "radio": {
+    "name": "Radio button",
+    "exports": [
+      "RadioGroup",
+      "RadioGroupItem"
+    ],
+    "group": "Form controls with validation"
+  },
+  "switch": {
+    "name": "Switch",
+    "exports": [
+      "Switch"
+    ],
+    "group": "Form controls with validation"
+  },
+  "slider": {
+    "name": "Slider",
+    "exports": [
+      "Slider"
+    ],
+    "group": "Form controls with validation"
+  },
+  "search-input": {
+    "name": "Search input",
+    "exports": [
+      "SearchInput"
+    ],
+    "group": "Form controls with validation"
+  },
+  "date-range": {
+    "name": "Date range",
+    "exports": [
+      "DateRange"
+    ],
+    "group": "Form controls with validation"
+  },
+  "form": {
+    "name": "Form",
+    "exports": [
+      "Form",
+      "FieldWrapper",
+      "TextInput",
+      "Button"
+    ],
+    "group": "Form controls with validation"
+  },
+  "number-input": {
+    "name": "Number Input",
+    "exports": [
+      "NumberInput"
+    ],
+    "group": "Form controls with validation"
+  },
+  "combobox": {
+    "name": "Combobox",
+    "exports": [
+      "Combobox"
+    ],
+    "group": "Form controls with validation"
+  },
+  "badge": {
+    "name": "Badge",
+    "exports": [
+      "Badge"
+    ],
+    "group": "Labels and surfaces"
+  },
+  "status-badge": {
+    "name": "Status badge",
+    "exports": [
+      "StatusBadge"
+    ],
+    "group": "Labels and surfaces"
+  },
+  "card": {
+    "name": "Card",
+    "exports": [
+      "Card",
+      "CardHeader",
+      "CardTitle",
+      "CardContent"
+    ],
+    "group": "Labels and surfaces"
+  },
+  "tooltip": {
+    "name": "Tooltip",
+    "exports": [
+      "TooltipProvider",
+      "Tooltip",
+      "TooltipTrigger",
+      "TooltipContent",
+      "Button"
+    ],
+    "group": "Labels and surfaces"
+  },
+  "info-tip": {
+    "name": "Info tip",
+    "exports": [
+      "InfoTip"
+    ],
+    "group": "Labels and surfaces"
+  },
+  "tabs": {
+    "name": "Tabs",
+    "exports": [
+      "Tabs",
+      "TabsList",
+      "TabsTrigger",
+      "TabsContent"
+    ],
+    "group": "Navigation and overlays"
+  },
+  "dialog": {
+    "name": "Dialog",
+    "exports": [
+      "Modal",
+      "Button"
+    ],
+    "group": "Navigation and overlays"
+  },
+  "dropdown": {
+    "name": "Dropdown",
+    "exports": [
+      "DropdownMenu",
+      "DropdownMenuItem",
+      "DropdownMenuTrigger",
+      "DropdownMenuContent",
+      "Button"
+    ],
+    "group": "Navigation and overlays"
+  },
+  "popover": {
+    "name": "Popover",
+    "exports": [
+      "Popover",
+      "PopoverContent",
+      "PopoverTrigger",
+      "Button"
+    ],
+    "group": "Navigation and overlays"
+  },
+  "pagination": {
+    "name": "Pagination",
+    "exports": [
+      "Pagination"
+    ],
+    "group": "Navigation and overlays"
+  },
+  "breadcrumbs": {
+    "name": "Breadcrumbs",
+    "exports": [
+      "Breadcrumbs"
+    ],
+    "group": "Navigation and overlays"
+  },
+  "separator": {
+    "name": "Separator",
+    "exports": [
+      "Separator"
+    ],
+    "group": "Navigation and overlays"
+  },
+  "disclosure": {
+    "name": "Disclosure",
+    "exports": [
+      "Disclosure"
+    ],
+    "group": "Navigation and overlays"
+  },
+  "segmented-tabs": {
+    "name": "Segmented tabs",
+    "exports": [
+      "SegmentedTabs"
+    ],
+    "group": "Navigation and overlays"
+  },
+  "alert-banner": {
+    "name": "Alert and banner",
+    "exports": [
+      "AlertBanner"
+    ],
+    "group": "Feedback"
+  },
+  "progress": {
+    "name": "Progress",
+    "exports": [
+      "Progress"
+    ],
+    "group": "Feedback"
+  },
+  "spinner": {
+    "name": "Spinner and loading button",
+    "exports": [
+      "Spinner",
+      "Button"
+    ],
+    "group": "Feedback"
+  },
+  "skeleton": {
+    "name": "Skeleton",
+    "exports": [
+      "PageSkeleton"
+    ],
+    "group": "Feedback"
+  },
+  "avatar-logo": {
+    "name": "Avatar and logo",
+    "exports": [
+      "AvatarLogo"
+    ],
+    "group": "Identity and utilities"
+  },
+  "copy-button": {
+    "name": "Copy button",
+    "exports": [
+      "CopyButton"
+    ],
+    "group": "Identity and utilities"
+  },
+  "page-shell": {
+    "name": "Page shell",
+    "exports": [
+      "PageShell"
+    ],
+    "group": "Frame"
+  },
+  "page-header": {
+    "name": "Page header",
+    "exports": [
+      "PageHeader",
+      "Badge"
+    ],
+    "group": "Frame"
+  },
+  "kpi-tile": {
+    "name": "KPI Tile",
+    "exports": [
+      "KpiTile"
+    ],
+    "group": "Figures"
+  },
+  "table-summary": {
+    "name": "Summary strip",
+    "exports": [
+      "TableSummary"
+    ],
+    "group": "Figures"
+  },
+  "score-card": {
+    "name": "Score card",
+    "exports": [
+      "ScoreCard"
+    ],
+    "group": "Figures"
+  },
+  "chart": {
+    "name": "Chart card",
+    "exports": [
+      "ChartCard"
+    ],
+    "group": "Figures"
+  },
+  "basis-chip": {
+    "name": "Basis chip",
+    "exports": [
+      "BasisChip"
+    ],
+    "group": "Figures"
+  },
+  "source-chip": {
+    "name": "Source chips",
+    "exports": [
+      "SourceChips"
+    ],
+    "group": "Figures"
+  },
+  "provenance-chip": {
+    "name": "Provenance chip",
+    "exports": [
+      "ProvenanceChip"
+    ],
+    "group": "Figures"
+  },
+  "table": {
+    "name": "Table",
+    "exports": [
+      "DataTable"
+    ],
+    "group": "Tables and filters"
+  },
+  "toolbar": {
+    "name": "Table and chart toolbar",
+    "exports": [
+      "TableToolbar",
+      "SearchInput",
+      "SelectField"
+    ],
+    "group": "Tables and filters"
+  },
+  "column-picker": {
+    "name": "Column picker",
+    "exports": [
+      "ColumnPicker"
+    ],
+    "group": "Tables and filters"
+  },
+  "side-inspector": {
+    "name": "Side inspector",
+    "exports": [
+      "SideInspector",
+      "Button"
+    ],
+    "group": "Tables and filters"
+  },
+  "filter-bar": {
+    "name": "Filter bar",
+    "exports": [
+      "FilterBar",
+      "Button"
+    ],
+    "group": "Tables and filters"
+  },
+  "scope-bar": {
+    "name": "Scope bar",
+    "exports": [
+      "ScopeBar"
+    ],
+    "group": "Tables and filters"
+  },
+  "action-list": {
+    "name": "Action list",
+    "exports": [
+      "ActionList"
+    ],
+    "group": "Actions"
+  },
+  "recommendation-card": {
+    "name": "Recommendation card",
+    "exports": [
+      "RecommendationCard"
+    ],
+    "group": "Actions"
+  },
+  "confirm-dialog": {
+    "name": "Confirmation dialog",
+    "exports": [
+      "ConfirmationDialog",
+      "Button"
+    ],
+    "group": "Actions"
+  },
+  "connect-card": {
+    "name": "Connect card",
+    "exports": [
+      "ConnectCard"
+    ],
+    "group": "Connections and sharing"
+  },
+  "connect-flow": {
+    "name": "Connect flow",
+    "exports": [
+      "ConnectFlow"
+    ],
+    "group": "Connections and sharing"
+  },
+  "consent-panel": {
+    "name": "Consent panel",
+    "exports": [
+      "ConsentPanel"
+    ],
+    "group": "Connections and sharing"
+  },
+  "choose-preview-apply": {
+    "name": "Choose, preview, apply",
+    "exports": [
+      "ChoosePreviewApply"
+    ],
+    "group": "Connections and sharing"
+  },
+  "request-approval-card": {
+    "name": "Request and approval card",
+    "exports": [
+      "RequestApprovalCard"
+    ],
+    "group": "Connections and sharing"
+  },
+  "activity-timeline": {
+    "name": "Activity timeline",
+    "exports": [
+      "ActivityTimeline"
+    ],
+    "group": "Activity and people"
+  },
+  "access-log": {
+    "name": "Access-log list",
+    "exports": [
+      "AccessLog"
+    ],
+    "group": "Activity and people"
+  },
+  "members-roles": {
+    "name": "Members table and role matrix",
+    "exports": [
+      "MembersTable",
+      "InviteDialog"
+    ],
+    "group": "Activity and people"
+  },
+  "invite-dialog": {
+    "name": "Invite dialog",
+    "exports": [
+      "InviteDialog",
+      "Button"
+    ],
+    "group": "Activity and people"
+  },
+  "empty-state": {
+    "name": "Empty state",
+    "exports": [
+      "EmptyState"
+    ],
+    "group": "States"
+  },
+  "loading-state": {
+    "name": "Loading state",
+    "exports": [
+      "LoadingState"
+    ],
+    "group": "States"
+  },
+  "error-state": {
+    "name": "Error state",
+    "exports": [
+      "ErrorState"
+    ],
+    "group": "States"
+  },
+  "no-access-state": {
+    "name": "No-access state",
+    "exports": [
+      "NoAccessState"
+    ],
+    "group": "States"
+  },
+  "reconnect-state": {
+    "name": "Reconnect state",
+    "exports": [
+      "ReconnectState"
+    ],
+    "group": "States"
+  },
+  "ads-page-states": {
+    "name": "Ads page states",
+    "exports": [
+      "AdsPageState"
+    ],
+    "group": "States"
+  },
+  "organization-chooser": {
+    "name": "Organization chooser",
+    "exports": [
+      "OrganizationChooser"
+    ],
+    "group": "Entry"
+  },
+  "sign-in-card": {
+    "name": "Sign-in card",
+    "exports": [
+      "SignInCard"
+    ],
+    "group": "Entry"
+  },
+  "entry-form-controls": {
+    "name": "Entry form controls",
+    "exports": [
+      "EntryInput",
+      "FieldWrapper"
+    ],
+    "group": "Entry"
+  }
+}

@@ -1,0 +1,65 @@
+.slider-page .control-preview,
+.slider-page .slider-samples > article {
+  border-radius:var(--radius-3xl);
+  box-shadow:var(--shadow-4);
+}
+.slider-page .control-preview h2 { margin-top:0 }
+.slider-presets { margin-block:var(--spacing-md) var(--spacing-xl) }
+.slider-presets [aria-pressed="true"] { box-shadow:inset 0 0 0 var(--stroke-1) var(--primary) }
+.planner-sliders {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--size-320)),1fr));
+  gap:var(--spacing-xl) var(--spacing-2xl);
+}
+.slider-heading,.planner-inputs,.slider-limits { display:flex; justify-content:space-between; gap:var(--spacing-sm) }
+.slider-heading { align-items:baseline; margin-bottom:var(--spacing-xs) }
+.slider-heading h3 { margin:0 }
+.slider-heading output,.slider-limits,.planner-inputs input { font-variant-numeric:tabular-nums }
+.slider-heading output { white-space:nowrap; color:var(--foreground) }
+.planner-inputs { align-items:flex-start }
+.planner-inputs > div:first-child { min-width:0; flex:1 }
+.planner-inputs .number-field { flex:0 1 var(--size-140); min-width:0 }
+.planner-inputs .number-control { width:100% }
+.planner-inputs .number-control input { color:var(--foreground); padding-inline:var(--spacing-2xs) }
+.planner-inputs .number-field > label { display:none }
+.slider-limits { color:var(--muted-foreground); font-size:var(--type-length-12); line-height:var(--type-length-16) }
+.slider-samples article { padding:var(--spacing-md); background:var(--card); border:var(--stroke-1) solid var(--border) }
+.ds-slider {
+  --thumb-size:var(--size-16);
+  --thumb-border:var(--primary);
+  --thumb-ring:none;
+  display:grid; align-items:center; position:relative; width:100%; height:var(--size-32);
+  cursor:pointer; touch-action:pan-y;
+}
+.ds-slider-rail {
+  position:absolute; inset-inline:calc(var(--thumb-size) / 2);
+  height:var(--size-6); background:var(--secondary); border-radius:var(--radius-full); pointer-events:none;
+}
+.ds-slider-rail i { position:absolute; inset:0 calc(100% - var(--slider-end)) 0 var(--slider-start); background:var(--primary); border-radius:inherit }
+.planner-slider .ds-slider-rail::after { content:""; position:absolute; left:var(--slider-zero); top:50%; transform:translate(-50%,-50%); height:var(--size-12); width:var(--stroke-1); background:var(--muted-foreground) }
+.ds-slider input[type="range"] {
+  grid-area:1/1; position:relative; appearance:none; -webkit-appearance:none; width:100%; height:100%;
+  margin:0; padding:0; background:transparent; border:0; border-radius:0; cursor:inherit;
+}
+.slider-page .ds-slider input[type="range"]:focus { outline:none !important; box-shadow:none !important }
+.ds-slider input::-webkit-slider-thumb {
+  appearance:none; box-sizing:border-box; width:var(--thumb-size); height:var(--thumb-size); border-radius:var(--radius-full);
+  background:var(--input-background); border:var(--stroke-2) solid var(--thumb-border); box-shadow:var(--thumb-ring); pointer-events:auto;
+}
+.ds-slider input::-moz-range-thumb {
+  box-sizing:border-box; width:var(--thumb-size); height:var(--thumb-size); border-radius:var(--radius-full);
+  background:var(--input-background); border:var(--stroke-2) solid var(--thumb-border); box-shadow:var(--thumb-ring); pointer-events:auto;
+}
+.ds-slider:has(input + input) input { pointer-events:none }
+.ds-slider input:focus { z-index:1 }
+.ds-slider:not(:has(:focus-visible)):is(:hover,[data-state="Hover"]) input:enabled { --thumb-border:var(--primary-strong) }
+.ds-slider input:focus-visible,.ds-slider[data-state="Focus"] input {
+  --thumb-border:var(--primary);
+  --thumb-ring:0 0 0 var(--size-1) var(--focus-stroke),0 0 0 var(--size-3) var(--focus-halo);
+}
+.ds-slider:has(:disabled) { opacity:.5; cursor:not-allowed }
+.ds-slider[data-orientation="vertical"] { width:var(--size-32); height:var(--size-120); justify-items:center; touch-action:pan-x }
+.ds-slider[data-orientation="vertical"] input { writing-mode:vertical-lr; direction:rtl }
+.ds-slider[data-orientation="vertical"] .ds-slider-rail { inset-inline:auto; inset-block:calc(var(--thumb-size) / 2); height:auto; width:var(--size-6) }
+.ds-slider[data-orientation="vertical"] .ds-slider-rail i { inset:calc(100% - var(--slider-end)) 0 var(--slider-start) }
+.slider-samples article > [data-slider-sample] { margin-top:var(--spacing-md) }
