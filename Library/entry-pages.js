@@ -1,4 +1,4 @@
-const entrySource='../sign-in/index.html';
+const entrySource='../Login%20scenario/index.html';
 const entryControls=[
   {id:'identity',name:'Email and passkey',scenario:'login',fields:[
     ['Identity field','A 44 px rounded field with a leading email icon. It accepts an email address or username and shows validation below the field.'],

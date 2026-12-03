@@ -10,7 +10,7 @@ function showCardPage() {
   const lender=data===cardEditions[1], identity=data===cardEditions[2];
   const titleTag=lender?'div':'h2';
   const description=data.description || 'Content sits 16 px in from the edge.';
-  const signIn='../sign-in/index.html';
+  const signIn='../Login%20scenario/index.html';
 
   function action(variant) {
     const attrs='class="nova-demo" data-size="32" data-variant="'+variant+'"';
