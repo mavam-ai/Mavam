@@ -52,3 +52,8 @@ h1,h2,p{margin:0}h1{font-size:32px;line-height:36px;font-weight:600;letter-spaci
 dialog{border:1px solid #dddde5;color:var(--ink);border-radius:16px;width:min(400px,calc(100% - 30px));padding:24px;max-height:85svh;overflow:auto}dialog::backdrop{background:#15192766}dialog h2{font-size:23px;line-height:28px;letter-spacing:-1px}dialog p{color:var(--muted);font-size:14px;line-height:20px;margin:8px 0 16px}select{width:100%;margin-top:4px;border:1px solid #c8c9d5;border-radius:8px;background:white;padding:10px 6px}.dialog-actions{display:grid;gap:8px;margin-top:18px}
 @media(max-width:760px){.shell{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:8px;gap:8px}.art{height:clamp(130px,21svh,185px);min-height:0}.art,.work{border-radius:18px}.artcopy{display:none}.brand{left:18px;top:18px;width:118px;height:auto}.work{min-height:460px}.center{padding:62px 16px 52px}#steps{right:18px;top:16px}.scenarios-link{margin-right:18px}.field input,.otp input,select{font-size:16px}.art video{object-position:50% 45%}}
 @media(prefers-reduced-motion:reduce){.busy{animation:none}}
+
+/* Form specimens use the same controls in a single work panel. */
+.entry-controls-preview .shell{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr}
+.entry-controls-preview .art{display:none}
+.entry-controls-preview .work{min-height:0}

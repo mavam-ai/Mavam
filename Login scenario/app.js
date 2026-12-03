@@ -7,7 +7,10 @@ const icon = (name, busy = false) => '<img alt="" class="icon' + (busy ? ' busy'
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 const uid = () => [...crypto.getRandomValues(new Uint32Array(3))].join('-');
 const MIN = 60000;
-const storageKey = 'mavam.login.v2';
+const previewParams = new URLSearchParams(location.search);
+const entryPreview = parent !== window && previewParams.has('entry-example');
+const storageKey = entryPreview ? 'mavam.library.login.v2' : 'mavam.login.v2';
+const rememberKey = entryPreview ? 'mavam.library.remembered' : 'ai4msme.remembered';
 function read(store, key, fallback) {
   try { return JSON.parse(window[store].getItem(key)) ?? fallback; } catch { return fallback; }
 }
@@ -17,13 +20,13 @@ function write(store, key, value) {
 const blankDraft = () => ({name:'',slug:'',manual:false,id:uid()});
 function fresh(){
   let remembered='';
-  try {remembered=localStorage.getItem('ai4msme.remembered')||'';}catch{}
+  try {remembered=localStorage.getItem(rememberKey)||'';}catch{}
   return {page:'login',identity:remembered,remember:Boolean(remembered),challenge:null,until:0,draft:null,selected:null,profile:'sample',fault:'',sends:[]};
 }
 let state = {...fresh(), ...read('sessionStorage',storageKey,{})};
 function save(){write('sessionStorage',storageKey,state);}
 function setRemember(){
-  try {if(state.remember)localStorage.setItem('ai4msme.remembered',state.identity);else localStorage.removeItem('ai4msme.remembered');}catch{}
+  try {if(state.remember)localStorage.setItem(rememberKey,state.identity);else localStorage.removeItem(rememberKey);}catch{}
 }
 const owner = () => state.identity.trim().toLowerCase();
 const accountKey = () => state.profile + ':' + owner();
@@ -33,7 +36,7 @@ const systemSlugs = new Set(['admin','api','support','login','logout','settings'
 let records = [], database;
 function db(){
   if(!database) database=new Promise((resolve,reject)=>{
-    const req=indexedDB.open('mavam-demo-organizations-v2',1);
+    const req=indexedDB.open(entryPreview?'mavam-library-organizations-v2':'mavam-demo-organizations-v2',1);
     req.onupgradeneeded=()=>req.result.createObjectStore('organizations',{keyPath:'slug'});
     req.onsuccess=()=>{const db=req.result;db.onversionchange=()=>{db.close();database=null;};resolve(db);};
     req.onerror=()=>reject(req.error);
@@ -423,4 +426,37 @@ reducedMotion.addEventListener('change', updateVideoPlayback);
 updateVideoPlayback();
 try{history.replaceState({mavamPage:state.page},'');}catch{}
 setInterval(()=>{if(secured.has(state.page)&&Date.now()>=state.until)expire();},1000);
-render();
+// Drive library examples through the same field and buttons used during sign-in.
+function showCodePreview(example) {
+  const input = $('code');
+  if (!input || !example) return;
+  if (example === 'resend') { $('resend').click(); return; }
+  if (example === 'resend-ready') {
+    state.challenge.issued -= 30000;
+    render();
+    return;
+  }
+  if (example === 'focus') { input.focus(); return; }
+  const code = state.challenge.code;
+  const values = {partial:code.slice(0, 3), filled:code, verify:code, wrong:'000000'};
+  if (!Object.hasOwn(values, example)) return;
+  input.value = values[example];
+  input.dispatchEvent(new Event('input', {bubbles:true}));
+  if (example === 'partial') input.focus();
+  if (example === 'wrong' || example === 'verify') $('check').click();
+}
+if (entryPreview) {
+  const requested=previewParams.get('entry-example');
+  const scenario=Object.values(cases).some(items=>items.some(([id])=>id===requested))?requested:'login';
+  if(previewParams.get('layout')==='form') {
+    document.documentElement.classList.add('entry-controls-preview');
+    film.pause();
+  }
+  launch(scenario).then(()=>{
+    showCodePreview(previewParams.get('code-preview'));
+    if(previewParams.get('dialog')==='passkey')$('passkey')?.click();
+    if(previewParams.get('dialog')==='scenarios')$('scenarios').click();
+  });
+} else {
+  render();
+}
