@@ -1,0 +1,10 @@
+/* Text actions in sign-in and registration share the same rest, hover and keyboard states. */
+:is(.work,.auth) :is(a,.quiet,.scenarios-link,.auth-demo,.address-help button){
+  color:#606073;
+  text-decoration:none;
+  text-underline-offset:2px;
+}
+:is(.work,.auth) :is(a,.quiet,.scenarios-link,.auth-demo,.address-help button):is(:hover,:focus-visible){
+  color:#1c1d20;
+  text-decoration:underline;
+}

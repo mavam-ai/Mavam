@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Preparing your workspace · Mavam</title>
+  <link rel="stylesheet" href="../Library/foundations.css">
+  <link rel="stylesheet" href="preparing.css">
+  <link rel="stylesheet" href="preparing-promo.css?v=pages-entry-prep-entrance">
+  <script defer data-entry-transition src="preparation-session.js?v=pages-entry"></script>
+  <script defer src="cube-artwork.js"></script>
+  <script defer src="preparing-promo.js?v=shared-cubes"></script>
+  <script defer src="preparing.js?v=smooth-arrival" onerror="document.documentElement.classList.add('load-failed')"></script>
+</head>
+<body class="prep-initializing">
+  <div class="sheet">
+    <main>
+      <img class="promo-brand" src="../Login%20scenario/assets/mavam.svg" width="106" height="19" alt="Mavam">
+      <h1 id="title" tabindex="-1">Preparing your workspace</h1>
+      <p id="intro"></p>
+      <section id="tracker" hidden aria-labelledby="step">
+        <div class="stage" aria-hidden="true"><canvas id="art"></canvas></div>
+        <p id="step" class="caption" aria-live="polite"></p>
+        <div class="timeline">
+          <div class="timing"><span id="count"></span><span id="eta"></span></div>
+          <progress id="meter" aria-label="Workspace preparation" max="100" value="0"></progress>
+          <ol id="steps"></ol>
+        </div>
+        <p id="warning" role="status"></p>
+      </section>
+      <div id="actions"></div>
+      <div id="fallback" role="alert">This page could not finish loading. Reload to try again.</div>
+    </main>
+    <footer>Simulated workspace preparation</footer>
+  </div>
+</body>
+</html>

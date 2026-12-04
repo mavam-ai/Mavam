@@ -1,7 +1,7 @@
 // Connect the local module screens to both entry points of the merchant shell.
 function merchantContext(){
   const actors={'Rina Santoso':'u-rina','Maya Lestari':'u-maya','Ana Wijaya':'u-ana','David Chen':'u-david'};
-  return {theme:document.documentElement.dataset.theme,actor:actors[document.querySelector('.acting-name')?.textContent]||'u-rina'};
+  return {theme:document.documentElement.dataset.theme,actor:workspaceSetup.member?.user.id || actors[document.querySelector('.acting-name')?.textContent]||'u-rina'};
 }
 function sendMerchantContext(){
   const frame=document.getElementById('merchant-screen');
@@ -15,6 +15,7 @@ function displayMerchantRoute(path,params){
   if(!page)return false;
   const [name,group]=page;
   const query=new URLSearchParams(params);
+  if(workspaceSetup.storeKey.startsWith('portal.setup.'))query.set('setupWorkspace',workspaceSetup.id);
   query.set('view',path);query.set('entry',frame.dataset.entry);
   if(frame.dataset.entry==='output' && location.pathname.endsWith('/'))query.set('entry','directory');
   if(location.search)query.set('entrySearch',location.search);

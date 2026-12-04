@@ -1,0 +1,68 @@
+:root{--ink:#182137;--blue:#254ae4;--muted:#626b80;--rule:#d4dbea}
+body{background:#f7f8fc;color:var(--ink)}
+.sheet{max-width:1512px;margin:auto;min-height:100svh;padding:0 clamp(20px,5vw,84px);display:flex;flex-direction:column}
+footer{display:flex;align-items:center;min-height:66px}
+.promo-brand{display:block;margin:0 auto 20px;filter:brightness(0);width:106px;height:auto}
+main{width:min(100%,1100px);margin:auto;text-align:center;padding:20px 0}
+h1{font-size:clamp(28px,3.3vw,52px);letter-spacing:-.055em}
+#intro{color:var(--muted);font-size:14px;max-width:84ch;margin:10px auto 0;text-wrap:wrap}
+.stage{height:clamp(190px,30vh,345px);position:relative;isolation:isolate}
+.stage:before{content:"";position:absolute;inset:1% 5%;z-index:-1;background-image:radial-gradient(#8695bc 1px,transparent 1px);background-size:16px 16px;mask-image:radial-gradient(ellipse at center,#0007 0%,transparent 66%)}
+canvas{width:100%;height:100%;display:block}
+.caption{margin:0;color:var(--muted);font-size:14px;font-weight:400;line-height:1.45}
+#tracker:has(#steps [aria-current=step]) .caption::after{content:"…"}
+.timeline{margin:clamp(30px,5vh,64px) auto 0;text-align:left}
+.timing{display:flex;justify-content:space-between;align-items:baseline}
+#count{color:var(--blue);font-weight:600}
+#eta{color:var(--muted)}
+progress{height:3px;background:var(--rule);margin:12px 0 14px}
+progress::-webkit-progress-bar{background:var(--rule)}
+progress::-webkit-progress-value{background:var(--blue);transition:width 2s linear}
+progress::-moz-progress-bar{background:var(--blue)}
+#steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:10px;counter-reset:phase}
+#steps li{border:0;display:block;padding:0;color:var(--muted);font-size:14px;line-height:1.3;counter-increment:phase}
+#steps li > span:first-child{
+  border:0;
+  background:none;
+  color:inherit;
+  display:grid;
+  place-items:center;
+  width:16px;
+  height:16px;
+  margin:0 0 5px;
+  font:500 11px/1 monospace;
+}
+#steps li > span:first-child:empty::before{content:counter(phase,decimal-leading-zero)}
+#steps li[data-status=done] > span:first-child:empty::before{
+  content:'';
+  width:14px;
+  height:14px;
+  background-color:currentColor;
+  mask:url('../Library/assets/trend-check.svg') center/contain no-repeat;
+}
+#steps li > span:first-child::after{content:none}
+#steps [aria-current=step]{color:var(--blue);font-weight:600}
+#steps .step-word{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#actions{justify-content:center}
+#actions:empty{display:none}
+footer{font-size:12px;color:var(--muted);justify-content:center}
+@media(max-width:600px){footer{min-height:48px}.sheet{padding:0 16px}.stage{height:clamp(180px,30svh,255px)}#steps{column-gap:4px}#steps li{font-size:11px}.timeline{margin-top:24px}}
+@media(prefers-reduced-motion:reduce){progress::-webkit-progress-value{transition:none}}
+
+.prep-initializing .sheet{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+  .prep-entering .promo-brand,.prep-entering #title,.prep-entering #intro{
+    animation:prep-heading-in 540ms cubic-bezier(.2,.75,.25,1) backwards;
+  }
+  .prep-entering #title{animation-delay:55ms}
+  .prep-entering #intro{animation-delay:110ms}
+  .prep-entering .timeline{animation:prep-rise-in 520ms 160ms cubic-bezier(.2,.75,.25,1) backwards}
+  .prep-entering #meter{transform-origin:left;animation:prep-track-in 560ms 220ms cubic-bezier(.2,.75,.25,1) backwards}
+  .prep-entering #steps li{animation:prep-rise-in 360ms calc(260ms + var(--step-index)*65ms) ease-out backwards}
+  .prep-entering .stage::before,.prep-entering .caption,.prep-entering footer{animation:prep-fade-in 360ms 620ms ease-out backwards}
+  @keyframes prep-heading-in{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+  @keyframes prep-rise-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes prep-track-in{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes prep-fade-in{from{opacity:0}to{opacity:1}}
+}
+.load-failed .sheet{visibility:visible}

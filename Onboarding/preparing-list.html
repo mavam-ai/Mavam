@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Preparing your workspace · Mavam</title>
+  <link rel="stylesheet" href="../Library/foundations.css">
+  <link rel="stylesheet" href="../Library/shadows.css">
+  <script src="../Library/colors.js"></script>
+  <script src="../Library/theme-palette.js" data-portal-theme></script>
+  <link rel="stylesheet" href="preparing.css">
+  <script defer src="preparation-session.js?v=smooth-arrival" onerror="document.documentElement.classList.add('load-failed')"></script>
+  <script defer src="preparing.js?v=smooth-arrival" onerror="document.documentElement.classList.add('load-failed')"></script>
+</head>
+<body>
+  <main class="prep">
+    <img class="brand" src="../Login%20scenario/assets/mavam.svg" width="106" height="19" alt="Mavam">
+    <h1 id="title" tabindex="-1">Checking your workspace…</h1>
+    <p id="intro"></p>
+    <section id="tracker" hidden aria-labelledby="step">
+      <div class="card">
+        <div class="progress-heading"><h2 id="step" aria-live="polite"></h2><span id="eta"></span></div>
+        <progress id="meter" aria-label="Workspace preparation" max="100" value="0"></progress>
+        <ol id="steps"></ol>
+      </div>
+      <p id="warning" role="status"></p>
+      <aside class="simulation"><strong>Simulated</strong><p>This progress is simulated. No infrastructure, database or encryption key is being created; the steps show what the platform will do once it is built.</p></aside>
+    </section>
+    <div id="actions"></div>
+    <a id="variant" href="preparing-promo.html" style="color:var(--muted-foreground);font-size:13px">Animated view</a>
+    <div id="fallback" role="alert">This page could not finish loading. Reload to try again. <button onclick="location.reload()">Reload</button></div>
+  </main>
+</body>
+</html>

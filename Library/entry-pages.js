@@ -23,7 +23,7 @@ const entryControls=[
   {id:'organization',name:'Organization fields',scenario:'blank',fields:[
     ['Name and web address','The name field generates a suggested web address. The address field has a fixed /org/ prefix and supports manual editing.'],
     ['Field feedback','Helper text changes with validation. A conflicting address offers Use suggestion. A notice explains why the address is permanent.'],
-    ['Submit and return','Create organization checks availability and shows a spinner while creating. The secondary button returns to the chooser. Confirmation shows the name, address and role.']
+    ['Submit and return','Create business checks availability and shows a spinner while creating. The secondary button returns to the chooser. Confirmation shows the name, address and role.']
   ]},
   {id:'validation',name:'Validation and recovery',scenario:'taken',fields:[
     ['Address conflict','Submit the prefilled address to see the validation error. Use suggestion applies an available alternative.'],
@@ -31,7 +31,7 @@ const entryControls=[
     ['Other errors','Demo scenarios includes offline delivery, passkey errors, expired codes, directory failures, lost confirmation and an expired session with a draft.']
   ]},
   {id:'scenarios',name:'Scenario dialog and select',scenario:'login',dialog:'scenarios',fields:[
-    ['Scenario select','The native select groups starting states under Email & passkey, Verification, Businesses and Organization.'],
+    ['Scenario select','The native select groups starting states under Email & passkey, Verification, Businesses and Business creation.'],
     ['Actions','Open scenario runs the selected example. Cancel returns to the current form.']
   ]}
 ];

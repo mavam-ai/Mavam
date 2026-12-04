@@ -53,7 +53,7 @@ const merchantPage={
     return React.createElement('div',{ref,id:'trend-'+id,className:['table-trend h-9 w-36',className].filter(Boolean).join(' '),
       role:'group',tabIndex:series.length?0:undefined,'aria-label':label+'. Use the arrow keys to explore.'});
   },
-  KpiTile({testId,label,metricId,value,valueTestId,sub,link,eyebrow,badge,children}){
+  KpiTile({testId,label,metricId,value,valueTestId,sub,link,eyebrow,badge,action,children}){
     const el=merchantPage.React.createElement;
     const number=el('div',{className:'kpi-number','data-testid':valueTestId,title:typeof value==='string'?value:undefined},value);
     const caption=el('div',{className:'kpi-caption','data-testid':sub&&valueTestId?valueTestId+'-sub':undefined,title:typeof sub==='string'?sub:undefined},sub);
@@ -62,7 +62,7 @@ const merchantPage={
       : el(merchantPage.React.Fragment,null,number,caption);
     return el('article',{className:'kpi-demo'+(children?'':' compact'),'data-testid':link?undefined:testId},
       eyebrow,el('div',{className:'kpi-head'},el('span',{title:label},label),
-        metricId&&el(merchantPage.MetricHelp,{metricId}),badge),detail,children);
+        metricId&&el(merchantPage.MetricHelp,{metricId}),badge,action),detail,children);
   },
   KpiSummary({testIdPrefix,metrics,basis,reconciliation,isEmpty,emptyNote}){
     const el=merchantPage.React.createElement;
@@ -222,6 +222,7 @@ const merchantPage={
     this.TableCell=load(6130).TableCell;
     this.MetricHelp=load(31822).InfoTip;
     this.dropdown=load(60444);
+    if(current==='team')this.TeamInviteDialog=createTeamInviteDialog(load);
     this.ChevronDown=load(16327).ChevronDown;
     const [name,group,parentName,parentPath]=directoryConnect?['Connect integration',current]:analytics?['Analytics',current]:merchantRoutes[current];
     document.title=name+' · Rina’s Glow Skincare';
@@ -233,7 +234,8 @@ const merchantPage={
     }
     const store=load(19368).usePortalStore;
     // Reproduce the seven recorded actions in the supplied Audit log on the first visit.
-    const storageKey='portal.merchant.preview.v1';
+    const workspace=parameters.get('setupWorkspace');
+    const storageKey=workspace?'portal.setup.'+workspace:'portal.merchant.preview.v1';
     this.startWithInvite=current==='team'&&parameters.get('specimen')==='invite-dialog';
     this.startWithRoleMatrix=current==='team'&&parameters.get('specimen')==='edit-roles';
     const membersSample=current==='team'&&parameters.get('specimen')==='members-roles';
@@ -241,13 +243,52 @@ const merchantPage={
     const firstVisit=!standaloneSample&&localStorage.getItem(storageKey)===null;
     store.persist.setOptions(standaloneSample?{storage:{getItem:()=>null,setItem(){},removeItem(){}}}:{name:storageKey});
     store.persist.rehydrate();
-    if(firstVisit){
+    if(firstVisit&&workspace==='demo:completed-checklist'){
+      const {dispatch}=store.getState();
+      for(const providerId of ['google','meta']){
+        if(!load(29643).isConnected(store.getState().engineState,providerId))dispatch({type:'CONNECT_PROVIDER',providerId,actorId:'u-rina'});
+      }
+      store.setState({engineState:store.getState().engineState});
+    }else if(firstVisit&&workspace){
+      const state=store.getState().engineState;
+      store.setState({engineState:{...state,connections:[],audit:[],users:state.users.filter(user=>user.global==='owner')}});
+    }else if(firstVisit){
       const {dispatch}=store.getState(),actorId='u-rina';
       dispatch({type:'CONNECT_PROVIDER',providerId:'tiktok',actorId});
       dispatch({type:'APPROVE_RECO',recoId:'reco-cross-channel-shift',actorId});
       for(const alertId of ['al-glow-serum-stock','al-meta-token','al-night-cream-stock','al-google-cap','al-key-person'])dispatch({type:'ACKNOWLEDGE_ALERT',actorId,alertId});
     }
-    function setActor(id){if(['u-rina','u-maya','u-ana','u-david'].includes(id)&&store.getState().actingUserId!==id)store.getState().setActingUser(id)}
+    if(['invited-person-demo','walkthrough-invited-person','invited-existing-demo','walkthrough-invited-existing'].includes(workspace) && parameters.get('scenario')==='invited-person'){
+      const engineState=store.getState().engineState;
+      const id='u-invited-person';
+      const existing=engineState.users.find(user=>user.id===id);
+      if(existing?.status!=='pending'||!(existing.invitation?.expires>Date.now())){
+        const returning=workspace.includes('invited-existing');
+        const email=returning?(workspace.startsWith('walkthrough-')?'maya@walkthrough.example':'maya@mavam.example'):
+          (workspace==='walkthrough-invited-person'?'alex@walkthrough.example':'teammate@mavam.example');
+        const roles={...load(62625).emptyRoles(),ads:'viewer'};
+        const invitation={slug:workspace,name:returning?"Market Lab":"Rina’s Glow Skincare",token:crypto.randomUUID(),expires:Date.now()+14*86400000};
+        const user={id,email,name:email,global:'member',roles,status:'pending',invitation};
+        store.setState({engineState:{...engineState,users:[...engineState.users.filter(item=>item.id!==id),user]}});
+      }
+      return;
+    }
+    if(workspace){
+      function reportSetup(state){
+        const isLinked=id=>state.connections.some(c=>c.providerId===id&&c.status==='connected');
+        const progress=JSON.parse(localStorage.getItem('mavam.setup.progress.'+workspace)||'{}');
+        const inviteCount=state.audit.filter(event=>event.tool==='team.invite').length;
+        const invited=progress.invitesAtReset===undefined
+          ? inviteCount>0||state.users.some(user=>user.global!=='owner')
+          : inviteCount>progress.invitesAtReset;
+        parent.postMessage({type:'workspace-setup-status',workspace,progress:{google:isLinked('google'),meta:isLinked('meta'),invite:invited}},'*');
+      }
+      reportSetup(store.getState().engineState);
+      store.subscribe((next,prev)=>{if(next.engineState!==prev.engineState)reportSetup(next.engineState);});
+    }
+    // Reload the current roster when an invitation is answered in another tab.
+    window.addEventListener('storage',event=>{if(!standaloneSample && event.key===storageKey)store.persist.rehydrate();});
+    function setActor(id){if(id && store.getState().actingUserId!==id)store.getState().setActingUser(id)}
     setActor(parameters.get('actor'));
     const theme=mode=>{applyLibraryPalette(mode,'merchant');document.documentElement.classList.toggle('dark',mode==='dark')};
     theme(parameters.get('theme')||'light');
@@ -265,6 +306,28 @@ const merchantPage={
     });
     const mount=document.getElementById('screen'),React=load(71645);
     if(analytics)initializeAnalytics(load);
+    if(current==='team'&&parameters.get('setupDialog')==='invite'){
+      document.documentElement.classList.add('directory-connect','setup-invite');
+      if(parameters.get('source')==='onboarding-team'){
+        // Only return the preview list to the onboarding page that opened the dialog.
+        window.addEventListener('message',event=>{
+          if(event.source!==parent||event.data?.type!=='read-onboarding-invites'||(location.protocol!=='file:'&&event.origin!==location.origin))return;
+          function reportPending(state){
+            const pending=state.users.filter(user=>user.status==='pending').map(({email,roles})=>({email,roles}));
+            parent.postMessage({type:'onboarding-invites',workspace,pending},location.protocol==='file:'?'*':location.origin);
+          }
+          reportPending(store.getState().engineState);
+          store.subscribe((next,prev)=>{if(next.engineState!==prev.engineState)reportPending(next.engineState);});
+        },{once:true});
+        parent.postMessage({type:'onboarding-invite-ready'},'*');
+      }
+      const onExit=(sent,destination)=>{
+        if(parent===window && destination==='team'){location.assign(portalHref('/team'));return;}
+        parent.postMessage({type:'directory-connect-close',connected:sent===true,destination},'*');
+      };
+      load(46480).createRoot(mount).render(React.createElement(load(922).InviteUserDialog,{initialOpen:true,onExit}));
+      return;
+    }
     if(directoryConnect){
       document.documentElement.classList.add('directory-connect');
       const component=createConnectDialog(load);

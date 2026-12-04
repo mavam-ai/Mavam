@@ -8,11 +8,13 @@ function teamSpecimenPage(title,specimen,previewTitle,fields,navigation=''){
 }
 
 function showInviteDialogPage(){
-  teamSpecimenPage('Invite dialog','invite-dialog','Team &amp; roles · Invite a user',[
-    ['Email','Enter a valid email that is new to this workspace. Send invite becomes available when the address is valid. An existing address shows an inline error.'],
-    ['Module roles','Choose None, Viewer or Manager for each of the six modules. None is selected initially. Viewer can read the module and ask about it in chat. Manager can also act on recommendations.'],
-    ['Send invite','The dialog closes and the invitation appears as Pending in Users. Copy the invite link or choose Simulate accept to see the member become Active.'],
-    ['Cancel','Cancel, the close button and Escape discard the draft. Reopen it with Invite user.'],
+  teamSpecimenPage('Invite dialog','invite-dialog','Team &amp; roles · Invite team members',[
+    ['Recipients','Add a person or paste several email addresses separated by commas, spaces, semicolons or new lines. Each address gets its own editable row.'],
+    ['Module access','Viewer for all modules is the default. Choose Manager for all modules or Set up to assign None, Viewer or Manager independently across the six modules.'],
+    ['Add person','Add person in the footer focuses the next email field and collapses configured module roles into badges. Expand the badges to review or change access.'],
+    ['Validation','Duplicate addresses, invalid emails and existing members or pending invitees are marked inline. Correct them before sending the group. Blank rows are ignored.'],
+    ['Send invitations','One action creates every pending invitation. The confirmation lists the recipients. Each invitation can be accepted separately.'],
+    ['Cancel','Cancel, Close and Escape discard the draft.'],
     ['Edit roles','Use the edit action in Users to change an existing member’s module roles. Apply saves the changes. The Owner’s role is locked.']
   ]);
 }

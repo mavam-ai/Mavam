@@ -43,7 +43,8 @@ function cssColorName(path) {
     return cssColorName(path) + ':' + value;
   });
   const sheet = document.createElement('style');
-  sheet.textContent = ':root{' + declarations.join(';') + '}';
+  const selector = document.currentScript?.dataset.paletteRoot || ':root';
+  sheet.textContent = selector + '{' + declarations.join(';') + '}';
   document.head.prepend(sheet);
 })();
 

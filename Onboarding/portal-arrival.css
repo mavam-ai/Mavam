@@ -1,0 +1,59 @@
+html[data-setup-arrival=loading] .portal-sidebar{animation:setup-menu-enter 600ms cubic-bezier(.22,1,.36,1) both}
+html[data-setup-arrival=revealing] #workspace-setup{animation:setup-content-enter 240ms ease-out both}
+@keyframes setup-menu-enter{from{transform:translateX(-100%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes setup-content-enter{from{opacity:.15}to{opacity:1}}
+@media(max-width:420px){
+  html[data-setup-arrival=loading] .portal-sidebar:not(.expanded){animation-name:setup-topbar-enter}
+  @keyframes setup-topbar-enter{from{transform:translateY(-100%);opacity:0}to{transform:translateY(0);opacity:1}}
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-setup-arrival] .portal-sidebar,html[data-setup-arrival] #workspace-setup{animation:none}
+}
+
+
+.portal-arrival-placeholder{display:none}
+html[data-setup-arrival=pending] .portal-sidebar{visibility:hidden}
+html:is([data-setup-arrival=pending],[data-setup-arrival=loading]) .f0>main>:not(.portal-arrival-placeholder){visibility:hidden}
+html:is([data-setup-arrival=pending],[data-setup-arrival=loading]) .f0>main>.portal-arrival-placeholder,
+.lender-shell:is([data-arrival=pending],[data-arrival=loading]) .portal-arrival-placeholder{
+  --bone:color-mix(in srgb,var(--foreground,#272733) 12%,var(--background,#f8f8fb));
+  --panel:var(--card,var(--sidebar,#fff));
+  display:grid;gap:16px;box-sizing:border-box;position:absolute;inset:0 0 auto;
+  max-width:1216px;margin-inline:auto;padding:32px 28px;pointer-events:none;
+}
+.portal-arrival-placeholder i,.arrival-art,.arrival-step span::before,.arrival-step span::after{
+  display:block;border-radius:8px;background-color:var(--bone);
+}
+.portal-arrival-placeholder>i:first-child{height:32px;width:min(68%,350px)}
+.portal-arrival-placeholder>i:nth-child(2){height:14px;width:min(50%,300px);margin-bottom:16px}
+.arrival-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.arrival-metrics i{height:110px;border-radius:16px}
+.arrival-table,.arrival-steps{background-color:var(--panel);border-radius:16px;padding:16px}
+.arrival-table{height:clamp(160px,30vh,320px);background-image:repeating-linear-gradient(to bottom,var(--bone) 0 10px,transparent 10px 39px);background-size:76% calc(100% - 40px);background-repeat:no-repeat;background-position:20px 20px}
+.arrival-checklist{display:none}
+html[data-setup-arrival]:not([data-app-arrival]) :is(.arrival-metrics,.arrival-table){display:none}
+html[data-setup-arrival]:not([data-app-arrival]) .arrival-checklist{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px}
+.arrival-art{border-radius:20px;min-height:300px}
+.arrival-steps{display:grid;gap:16px}
+.arrival-step{display:grid;grid-template-columns:40px minmax(0,1fr) 64px;align-items:center;gap:12px}
+.arrival-step i:first-child{height:40px;border-radius:12px}
+.arrival-step i:last-child{height:28px}
+.arrival-step span::before,.arrival-step span::after{content:"";height:11px;width:62%}
+.arrival-step span::after{height:8px;width:85%;margin-top:8px}
+@media(prefers-reduced-motion:no-preference){
+  .portal-arrival-placeholder :is(i,.arrival-art,.arrival-table){animation:arrival-breathe 1.35s ease-in-out infinite alternate}
+  @keyframes arrival-breathe{from{opacity:.8}to{opacity:1}}
+}
+html[data-app-arrival][data-setup-arrival=revealing] .f0>main{animation:setup-content-enter 240ms ease-out both}
+@media(max-width:700px){
+  html[data-setup-arrival]:not([data-app-arrival]) .arrival-checklist{grid-template-columns:1fr}
+  .arrival-art{min-height:132px}
+  .portal-arrival-placeholder{padding-inline:16px}
+}
+@media(max-width:420px){
+  html[data-setup-arrival] .f0>main>.portal-arrival-placeholder{padding:64px 16px 16px}
+}
+.lender-shell[data-arrival] .content{position:relative}
+.lender-shell:is([data-arrival=pending],[data-arrival=loading]) .content-inner{visibility:hidden}
+.lender-shell[data-arrival=loading] .sidebar{animation:setup-menu-enter 600ms cubic-bezier(.22,1,.36,1) both}
+.lender-shell[data-arrival=revealing] .content-inner{animation:setup-content-enter 240ms ease-out both}

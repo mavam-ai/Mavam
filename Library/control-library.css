@@ -125,10 +125,6 @@ main label:where(:not(.ds-pager label)):has(>select):has(>.nova-field-button) { 
 .field-shell :is(input,.nova-field-button):where(:hover:enabled:not(:focus,[aria-expanded="true"],[aria-invalid="true"])),
 .kit-field textarea:hover:enabled:not(:focus,[aria-invalid="true"]),
 .nova-field-button:hover:enabled:not(:focus,[aria-expanded="true"],[aria-invalid="true"]) { border-color:var(--input-strong); }
-.ds-check:is(:hover,[data-state="hover"]):where(:enabled:not(:root[data-choice-keyboard] :focus-visible,[data-state="focus"],[aria-invalid="true"])):not(:checked,:indeterminate)::before,
-.choice-options label:hover .ds-check:enabled:not(:root[data-choice-keyboard] :focus-visible,:checked,:indeterminate)::before { border-color:var(--input-strong); }
-.ds-check:enabled:is(:hover,[data-state="hover"]):is(:checked,:indeterminate):where(:not(:root[data-choice-keyboard] :focus-visible,[data-state="focus"],[aria-invalid="true"]))::before,
-.choice-options label:hover .ds-check:enabled:is(:checked,:indeterminate):not(:root[data-choice-keyboard] :focus-visible)::before { background-color:var(--primary-strong); }
 .field-example:is([data-state="Focus"],[data-state="Open"],[data-state="No matches"]) .field-shell > :first-child { outline:var(--stroke-2) solid var(--color-blue-200); }
 .field-example[data-state^="Error"] .field-shell > :first-child { border-color:var(--destructive); }
 .field-example[data-state="Error focus"] .field-shell > :first-child { outline:var(--stroke-2) solid var(--color-red-200); }

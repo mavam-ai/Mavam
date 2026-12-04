@@ -1,0 +1,36 @@
+.invite-org{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px;margin-bottom:12px;background:#fff;border-radius:14px;box-shadow:0 10px 15px -3px #1c1d201a,0 4px 6px -4px #1c1d201a;text-align:left;max-width:560px}
+.invite-avatar{display:grid;place-items:center;flex:0 0 32px;height:32px;border-radius:50%;background:#d9e9ff url('../Login%20scenario/assets/avatar.svg') center/cover;color:#2b6bed;font-size:10px}
+.invite-copy{flex:1 1 195px;min-width:0;overflow-wrap:anywhere}
+.invite-copy strong,.invite-copy small{display:block}
+.invite-copy strong{font-size:14px;line-height:20px;font-weight:500}
+.invite-copy small{font-size:12px;line-height:16px;color:#707084}
+.invite-actions{display:flex;gap:6px;margin-left:auto}
+.invite-actions button{border:1px solid #d2d2de;border-radius:20px;padding:6px 12px;font:500 13px/18px Onest,Arial,sans-serif;background:white;color:#1c1d20}
+.invite-actions button:hover{background:#f0f1f6}
+.invite-actions [data-answer=join]{background:#1c1d20;color:white;border-color:#1c1d20}
+.invite-actions [data-answer=join]:hover{background:#35353d}
+.form:has(.invite-org),.form[data-invitation-declined]{width:min(100%,460px)}
+#business-limit{box-sizing:border-box;width:min(400px,calc(100% - 32px));padding:24px;margin:auto;border:1px solid #dedee7;border-radius:16px;color:#1c1d20;background:white}
+#business-limit::backdrop{background:rgba(21,25,39,.4)}
+#business-limit h2{margin:0;font-size:22px;line-height:28px}
+#business-limit p{margin:12px 0;color:#606073;font-size:14px;line-height:20px}
+.limit-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:24px}
+.limit-actions :is(a,button){display:inline-flex;align-items:center;justify-content:center;padding:8px 16px;border-radius:24px;font:500 14px/20px Onest,Arial,sans-serif;cursor:pointer}
+.limit-actions button{border:1px solid #d2d2de;color:#1c1d20;background:white}
+.limit-actions a{border:1px solid #1c1d20;background:#1c1d20;color:white;text-decoration:none}
+.limit-actions a:hover{background:#35353d}
+
+.limit-support{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:14px;line-height:20px}
+.limit-support .support-email{color:#1c1d20;text-decoration:none;text-underline-offset:2px}
+.limit-support .support-email:hover{text-decoration:underline}
+.limit-support .support-copy{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:6px;color:#606073;background:transparent;cursor:pointer}
+.limit-support .support-copy:hover{background:#f0f1f6;color:#1c1d20}
+.limit-support :focus-visible{outline:2px solid #2b6bed;outline-offset:2px}
+.limit-support [role=status]{font-size:12px;color:#606073}
+
+#business-limit h2{padding-right:32px}
+#business-limit-title:focus{outline:none}
+#business-limit .limit-close{position:absolute;top:12px;right:12px;width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:#606073;cursor:pointer}
+#business-limit .limit-close:hover{color:#1c1d20;background:#f0f1f6}
+.invite-org[inert]{overflow:hidden;pointer-events:none}
+.invitation-toast{position:fixed;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:100;display:flex;align-items:center;max-width:calc(100vw - 32px);min-height:48px;padding:10px 16px;border-radius:12px;background:#1c1d20;color:white;box-shadow:0 4px 12px #1c1d2026;font:500 14px/20px Onest,sans-serif}

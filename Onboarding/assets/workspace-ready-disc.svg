@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200" fill="none">
+  <defs>
+    <!-- A single compound outline keeps the check open on both faces. -->
+    <path id="plate" fill-rule="evenodd" clip-rule="evenodd" d="
+      M0 -85a85 85 0 1 1 0 170 85 85 0 1 1 0 -170Z
+      M-41 3q-3-3 0-6l6-6q3-3 6 0l17 17 42-44q3-3 6 0l7 7q3 3 0 6L-9 32q-3 3-6 0Z"/>
+    <clipPath id="face-clip"><use href="#plate"/></clipPath>
+    <radialGradient id="face" cx=".24" cy=".17" r="1.04">
+      <stop stop-color="#9fbee4"/>
+      <stop offset=".38" stop-color="#719bd0"/>
+      <stop offset=".76" stop-color="#517bbc"/>
+      <stop offset="1" stop-color="#4769a8"/>
+    </radialGradient>
+    <linearGradient id="edge" x1=".1" y1="0" x2=".7" y2="1">
+      <stop stop-color="#a9c5e3"/>
+      <stop offset=".26" stop-color="#769bc6"/>
+      <stop offset=".62" stop-color="#416299"/>
+      <stop offset="1" stop-color="#283d68"/>
+    </linearGradient>
+    <linearGradient id="bevel" x1=".2" y1="0" x2=".8" y2="1">
+      <stop stop-color="#e1edf9" stop-opacity=".76"/>
+      <stop offset=".52" stop-color="#aec9e8" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#344f7b" stop-opacity=".52"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#253557" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#253557" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".83" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <ellipse cx="122" cy="185" rx="48" ry="6" fill="url(#shadow)"/>
+  <g opacity=".89" transform="translate(123 96) rotate(10) skewY(-5) scale(.83 1)">
+    <g fill="url(#edge)">
+      <use href="#plate" x="-7.5" y="2.5"/>
+      <use href="#plate" x="-6" y="2"/>
+      <use href="#plate" x="-4.5" y="1.5"/>
+      <use href="#plate" x="-3" y="1"/>
+      <use href="#plate" x="-1.5" y=".5"/>
+    </g>
+    <use href="#plate" fill="url(#face)"/>
+    <g clip-path="url(#face-clip)">
+      <path d="M-86-86H86V86H-86z" filter="url(#grain)" opacity=".13"/>
+      <use href="#plate" stroke="url(#bevel)" stroke-width="2.4"/>
+    </g>
+  </g>
+</svg>

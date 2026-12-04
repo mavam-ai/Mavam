@@ -9,7 +9,10 @@ const uid = () => [...crypto.getRandomValues(new Uint32Array(3))].join('-');
 const MIN = 60000;
 const previewParams = new URLSearchParams(location.search);
 const entryPreview = parent !== window && previewParams.has('entry-example');
-const storageKey = entryPreview ? 'mavam.library.login.v2' : 'mavam.login.v2';
+const sharedSignIn=previewParams.get('journey')==='shared-signin';
+const newBusinessDemo = window.name==='mavam-onboarding-walkthrough' && parent!==window &&
+  previewParams.get('journey')==='create-organization' && previewParams.has('checkpoint');
+const storageKey = sharedSignIn ? 'mavam.shared-signin' : entryPreview ? 'mavam.library.login.v2' : window.name==='mavam-onboarding-walkthrough' ? 'mavam.walkthrough.login' : 'mavam.login.v2';
 const rememberKey = entryPreview ? 'mavam.library.remembered' : 'ai4msme.remembered';
 function read(store, key, fallback) {
   try { return JSON.parse(window[store].getItem(key)) ?? fallback; } catch { return fallback; }
@@ -57,24 +60,28 @@ async function insertOrganization(org){
   });
 }
 function businesses(){
-  const fixtures=state.profile==='empty'?[]:state.profile==='multi'?[sample,second]:[sample];
-  return [...fixtures,...records.filter(row=>row.account===accountKey())];
+  const invitations=entryPreview?[]:workspaceInvitations.forEmail(owner());
+  const fixtures=state.profile==='empty'||(invitations.length&&owner()!=='rina@rinasglow.id')?[]:state.profile==='multi'?[sample,second]:[sample];
+  const owned=records.filter(row=>row.account===accountKey() || (!entryPreview && row.account?.endsWith(':'+owner())));
+  const members=invitations.filter(row=>workspaceInvitations.status(row)==='active').map(inviteeBusiness);
+  return [...new Map([...members,...fixtures,...owned].map(org=>[org.slug,org])).values()];
 }
 function taken(slug){
   return [sample.slug,second.slug].includes(slug)||records.some(o=>o.slug===slug && (o.id!==state.draft?.id||o.account!==accountKey()));
 }
+let progressLabels = ['Email','Verify','Workspace'];
 let revision=0,timer=0,busy=false;
-const secured=new Set(['choose','create','success','workspace']);
+const secured=new Set(['choose','create','success','workspace','invitation']);
 function navigate(page){
   if(history.state?.mavamPage!==page){
-    try{history.pushState({mavamPage:page},'');}catch{}
+    try{history.pushState({...history.state,mavamPage:page},'');}catch{}
   }
   state.page=page;save();render();
 }
 window.addEventListener('popstate',event=>{
   const target=event.state?.mavamPage;
   if(!target)return;
-  if(busy){history.pushState({mavamPage:state.page},'');return;}
+  if(busy){history.pushState({...history.state,mavamPage:state.page},'');return;}
   if(secured.has(target)){
     state.page=state.until>Date.now()?(target==='create' && !state.draft?'choose':target):'login';
   }else if(state.until>Date.now()){state.page='choose';}
@@ -85,9 +92,19 @@ function expire(){
   state.until=0;state.challenge=null;state.selected=null;state.page='expired';save();render();
 }
 function mount(title,intro,body,step,alert=false){
+  const changed=view.querySelector('h1')?.textContent!==title;
+  delete view.dataset.invitationDeclined;
+  view.inert=false;
+  view.removeAttribute('aria-busy');
   document.title=title+' · Mavam';
-  [...$('steps').children].forEach((el,i)=>{if(i===step)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');});
+  $('steps').replaceChildren(...progressLabels.map((label,index)=>{
+    const item=document.createElement('li');
+    item.textContent=label;
+    if(index===step)item.setAttribute('aria-current','step');
+    return item;
+  }));
   view.innerHTML='<h1 tabindex="-1">'+h(title)+'</h1><p id="screenIntro" class="intro'+(alert?' error':'')+'"'+(alert?' role="alert"':'')+'>'+intro+'</p>'+body;
+  if(changed)animateAuthEntrance(view);
   view.querySelector('h1').focus({preventScroll:true});
 }
 function modal(title,html){
@@ -100,21 +117,33 @@ function render(){
   if(secured.has(state.page)&&Date.now()>=state.until){expire();return;}
   switch(state.page){
     case 'verify': if(state.challenge){verify();break;} navigate('login');break;
+    case 'invitation-mail': invitationMail();break;
+    case 'invitation': loadDirectory(invitationReview);break;
     case 'choose': choose();break;
     case 'create': prepareCreate();break;
     case 'success': case 'workspace': if(state.selected)result();else navigate('choose');break;
-    case 'expired': mount('Session expired','Sign in again to continue. Your organization draft is saved for this account.','<button id="again" class="primary">Sign in again</button>',0,true);$('again').onclick=()=>navigate('login');break;
+    case 'expired': mount('Session expired','Sign in again to continue. Your business draft is saved for this account.','<button id="again" class="primary">Sign in again</button>',0,true);$('again').onclick=()=>navigate('login');break;
     default: login();
   }
 }
 function fault(name){if(state.fault!==name)return false;state.fault='';save();return true;}
 function signOut(){
+  sessionStorage.removeItem('mavam.setup.workspace');workspacePreparation.clear();
   const id=state.remember?state.identity:'',remember=state.remember;
   state={...fresh(),identity:id,remember};navigate('login');
 }
 function completeAuth(){
   state.challenge=null;state.until=Date.now()+30*MIN;
   if(state.draft && state.draft.account!==accountKey())state.draft=null;
+  if(state.createAfterSignIn){
+    state.createAfterSignIn=false;
+    navigate('create');return;
+  }
+  if(!entryPreview && (state.invitation || workspaceInvitations.forEmail(owner()).length)){
+    state.firstBusiness=false;
+    if(!state.invitation && owner()!=='rina@rinasglow.id')state.profile='empty';
+    navigate(state.invitation?'invitation':'choose');return;
+  }
   navigate(state.draft?.account===accountKey()?'create':'choose');
 }
 function newCode(){
@@ -128,8 +157,9 @@ function sendLimit(){
   state.sends=state.sends.filter(time=>time>Date.now()-10*MIN);
   return state.sends.length>=5?Math.ceil((state.sends[0]+10*MIN-Date.now())/1000):0;
 }
-function login(){
-  mount('Welcome back','Sign in to your Mavam workspace',`
+function login(onEntry=null){
+  const invitedBusiness=state.invitation && workspaceInvitations.find(state.invitation)?.name;
+  mount('Welcome back',invitedBusiness?'Sign in to review your invitation to <strong>'+h(invitedBusiness)+'</strong>.':'Sign in to your Mavam workspace',`
   <form id="login" novalidate><label for="identity">Email or username</label><div class="field">${icon('email')}<input id="identity" value="${h(state.identity)}" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="loginMsg" placeholder="example@email.com"></div>
   <p id="loginMsg" class="msg error" role="alert"></p><div class="stack"><button class="primary" id="send">Continue</button><button class="secondary" type="button" id="passkey">${icon('passkey')}Sign in with Passkey</button></div>
   <label class="check"><input type="checkbox" id="remember" ${state.remember?'checked':''}>Remember me</label></form>`,0);
@@ -147,11 +177,12 @@ function login(){
   $('login').onsubmit=async event=>{
     event.preventDefault();if(busy)return;capture();
     const error=identityError();if(error){msg.textContent=error;input.setAttribute('aria-invalid','true');input.focus();return;}
+    if(onEntry){setRemember();return onEntry('continue');}
     if(sendLimit()){msg.textContent='Too many code requests. Try again in '+Math.ceil(sendLimit()/60)+' min.';return;}
-    const rev=revision;busy=true;input.readOnly=true;$('send').disabled=true;$('passkey').disabled=true;$('send').textContent='Sending code…';await delay(400);
+    const rev=revision;busy=true;input.readOnly=true;$('send').disabled=true;$('passkey').disabled=true;$('send').textContent='Sending code...';await delay(400);
     if(rev!==revision)return;
-    if(state.fault==='offline'){fault('offline');busy=false;input.readOnly=false;$('send').disabled=false;$('passkey').disabled=false;$('send').textContent='Try again';msg.textContent='You’re offline. Reconnect and try again. In this demo the next attempt restores the connection.';return;}
-    if(fault('send')||fault('unavailable')){busy=false;input.readOnly=false;$('send').disabled=false;$('passkey').disabled=false;$('send').textContent='Try again';msg.textContent='We couldn’t send a code. Check the account details or try again.';return;}
+    if(state.fault==='offline'){fault('offline');busy=false;input.readOnly=false;$('send').disabled=false;$('passkey').disabled=false;$('send').textContent='Try again';msg.textContent='You are offline. Reconnect and try again. In this demo the next attempt restores the connection.';return;}
+    if(fault('send')||fault('unavailable')){busy=false;input.readOnly=false;$('send').disabled=false;$('passkey').disabled=false;$('send').textContent='Try again';msg.textContent='We could not send a code. Check the account details or try again.';return;}
     setRemember();newCode();navigate('verify');
   };
   $('passkey').onclick=()=>{
@@ -159,7 +190,7 @@ function login(){
     const outcomes={keyMissing:'No matching passkey was found on this device.',keyUnsupported:'This browser does not support passkeys.',keyCancelled:'The passkey request was cancelled.',keyTimeout:'The passkey request timed out.'};
     if(outcomes[state.fault]){msg.textContent=outcomes[state.fault]+' Try again or continue with an email code.';state.fault='';save();return;}
     modal('Sign in with Passkey','<p>This preview simulates your device prompt for <strong>'+h(state.identity||'demo@mavam.example')+'</strong>.</p><div class="dialog-actions"><button id="keyOk" class="primary">Use demo passkey</button><button id="keyCancel" class="secondary">Cancel</button></div>');
-    $('keyOk').onclick=()=>{if(!state.identity)state.identity='demo@mavam.example';setRemember();completeAuth();};
+    $('keyOk').onclick=()=>{if(!state.identity)state.identity='demo@mavam.example';setRemember();if(onEntry)return onEntry('passkey');completeAuth();};
     $('keyCancel').onclick=()=>{closeModal();msg.textContent='Passkey sign-in cancelled. Try again or use an email code.';};
   };
 }
@@ -177,7 +208,7 @@ function verify(){
     ready:['Check your email','Enter the 6-digit code for <strong>'+id+'</strong>. It expires in 10 minutes.']
   }[mode];
   const blocked=['expired','locked'].includes(mode);
-  mount(copy[0],copy[1],`<form id="verify" novalidate><label for="code">Code</label><div class="otp"><div class="digits" aria-hidden="true">${'<span></span>'.repeat(6)}</div><input id="code" inputmode="numeric" autocomplete="one-time-code" aria-describedby="screenIntro codeMsg demoCode" aria-label="6-digit code" ${blocked?'disabled':''}></div><p class="msg error" id="codeMsg" role="alert"></p><div class="stack"><button id="check" class="primary" disabled>Continue</button><button type="button" id="resend" class="secondary"></button></div></form><button class="quiet return" id="change">Change account</button><p id="demoCode" class="preview-hint">${blocked?'Demo · Email delivery is simulated.':'Demo code <b>'+c.code+'</b> · No email is sent.'}</p>`,1,mode!=='ready');
+  mount(copy[0],copy[1],`<form id="verify" novalidate><label for="code">Code</label><div class="otp"><div class="digits" aria-hidden="true">${'<span></span>'.repeat(6)}</div><input id="code" inputmode="numeric" autocomplete="one-time-code" aria-describedby="screenIntro codeMsg demoCode" aria-label="6-digit code" ${blocked?'disabled':''}></div><p class="msg error" id="codeMsg" role="alert"></p><div class="stack"><button id="check" class="primary" disabled>Continue</button><button type="button" id="resend" class="secondary"></button></div></form><button class="quiet return" id="change">Change account</button><p id="demoCode" class="preview-hint">${blocked?'Demo - Email delivery is simulated.':'Demo code <b>'+c.code+'</b> - No email is sent.'}</p>`,1,mode!=='ready');
   const input=$('code'),slots=[...view.querySelectorAll('.digits span')];
   if(mode==='wrong' && c.lastAttempt){
     input.value=c.lastAttempt;
@@ -207,7 +238,7 @@ function verify(){
   $('change').onclick=()=>{state.challenge=null;navigate('login');};
   $('verify').onsubmit=async event=>{
     event.preventDefault();if($('check').disabled)return;
-    const rev=revision,value=input.value;busy=true;input.readOnly=true;paint();tick();$('check').textContent='Verifying…';await delay(350);
+    const rev=revision,value=input.value;busy=true;input.readOnly=true;paint();tick();$('check').textContent='Verifying...';await delay(350);
     if(rev!==revision)return;
     if(codeState()==='expired'){render();return;}
     if(fault('verify')){busy=false;input.readOnly=false;paint();tick();$('check').textContent='Try again';$('codeMsg').textContent='Verification is temporarily unavailable. Try again with the same code.';return;}
@@ -217,22 +248,141 @@ function verify(){
 }
 async function loadDirectory(next){
   const rev=revision;
-  mount('Your businesses','Loading organizations…','',2);
+  view.inert=true;
+  view.setAttribute('aria-busy','true');
+  const loading=setTimeout(()=>{
+    if(rev===revision)mount('Your businesses','Loading businesses...','',2);
+  },240);
   try {
     if(fault('directory'))throw new Error('Simulated unavailable directory');
     records=await allRecords();
     if(rev===revision)next();
   }catch{
     if(rev!==revision)return;
-    mount('Businesses unavailable','We couldn’t read the demo directory. Allow browser storage, then try again.','<button class="primary" id="retry">Try again</button><button class="quiet return" id="exit">Sign out</button>',2,true);
+    mount('Businesses unavailable','We could not read the demo directory. Allow browser storage, then try again.','<button class="primary" id="retry">Try again</button><button class="quiet return" id="exit">Sign out</button>',2,true);
     $('retry').onclick=render;$('exit').onclick=signOut;
+  }finally{clearTimeout(loading);}
+}
+function chooserRow(name,subtitle,attributes){
+  const initials=name.trim().split(/\s+/).slice(0,2).map(word=>word[0]).join('');
+  return '<button class="business" '+attributes+'><span class="avatar" aria-hidden="true">'+h(initials)+'</span>'+
+    '<span class="grow"><strong>'+h(name)+'</strong><small>'+h(subtitle)+'</small></span>'+
+    icon('open')+'</button>';
+}
+function mountBusinessChooser(list,invites,hasDraft,current=''){
+  mount(invites.length?'Your businesses':list.length?'Choose a business':'Create your first business',invites.length?'Review your pending invitations or open a business.':list.length?'Pick the business you want to open, or create a new one.':'Your account has no businesses yet. Create one to open your workspace.',
+    invites.map(row=>workspaceInvitations.card(row,h)).join('')+
+    (list.length>5?'<div class="business-scroll">':'')+
+    list.map((org,i)=>chooserRow(org.name,'/org/'+org.slug,'data-business="'+i+'" data-open="'+h(org.slug)+'"'+(org.slug===current?' aria-current="true"':''))).join('')+
+    (list.length>5?'</div>':'')+
+    '<div class="stack compact"><button id="add" class="'+(list.length?'secondary':'primary')+'">'+icon('plus')+(hasDraft?'Continue business draft':'Add new business')+'</button></div><p id="accessMsg" class="msg error" role="alert"></p><button id="exit" class="quiet return">Sign out</button>',2);
+}
+function onboardingChooser(){
+  const inDemo=window.name==='mavam-onboarding-walkthrough' && parent!==window;
+  const key=inDemo?'mavam.walkthrough.onboarding':'mavam.task3.v1';
+  const directory=read('sessionStorage',key+'.chooser',null);
+  const back=route=>workspacePreparation.navigatePage('../Onboarding/index.html#'+route,false);
+  const membership=read('sessionStorage',key,null);
+  if(!membership?.verified)return back('signin');
+  if(previewParams.get('directory')==='institution'){
+    if(membership.journey!=='lender')return back('choose');
+    const institutions=lenderInstitutions(membership);
+    mount('Choose an institution','Choose the institution whose portfolio you want to open.',
+      institutions.map(name=>chooserRow(name,'Credit officer','data-bank="'+h(name)+'"')).join('')+
+      '<p class="preview-hint">Lender memberships are simulated.</p>',2);
+    view.querySelectorAll('[data-bank]').forEach(button=>{
+      button.onclick=()=>{
+        membership.institution=button.dataset.bank;
+        write('sessionStorage',key,membership);
+        back('portfolio');
+      };
+    });
+    return;
   }
+  if(!directory)return back('choose');
+  const {list,invite,current,blocked,hasDraft}=directory;
+  mountBusinessChooser(list,invite?[invite]:[],hasDraft,current);
+  if(directory.declined)view.dataset.invitationDeclined='';
+  view.querySelectorAll('[data-open]').forEach(button=>{
+    button.onclick=()=>back('org/'+encodeURIComponent(button.dataset.open));
+  });
+  const invitation=view.querySelector('[data-invitation]');
+  if(invitation){
+    const decline=async ()=>{
+      if(invitation.inert)return;
+      invitation.inert=true;
+      directory.invite=null;
+      directory.declined=true;
+      membership.invite=null;
+      write('sessionStorage',key,membership);
+      write('sessionStorage',key+'.chooser',directory);
+      view.dataset.invitationDeclined='';
+      view.querySelector('h1').focus({preventScroll:true});
+      window.dispatchEvent(new Event('business-limit-change'));
+      if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+        const collapse=invitation.animate([
+          {height:invitation.offsetHeight+'px',opacity:1},
+          {height:'0px',paddingBlock:'0px',marginBottom:'0px',opacity:0}
+        ],{duration:320,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
+        await collapse.finished;
+      }
+      invitation.remove();
+      $('screenIntro').textContent='Pick the business you want to open.';
+      const toast=document.createElement('div');
+      toast.className='invitation-toast';
+      toast.setAttribute('role','status');
+      document.body.append(toast);
+      toast.textContent='Invitation declined';
+      setTimeout(()=>toast.remove(),3000);
+    };
+    const answer=action=>{
+      write('sessionStorage',key+'.invite-action',{slug:invite.slug,email:invite.email,expires:invite.expires,action});
+      back('invitations');
+    };
+    const join=invitation.querySelector('[data-answer=join]');
+    join.onclick=()=>{
+      if(list.length>=membership.limit)return workspaceInvitations.showLimit(membership.limit,decline);
+      answer('join');
+    };
+    invitation.querySelector('[data-answer=decline]').onclick=list.length>=membership.limit?decline:()=>confirmInvitationDecline(invite,()=>answer('decline'));
+    if(inDemo && membership.journey==='limit'){
+      const checkpoint=previewParams.get('checkpoint');
+      if(checkpoint==='blocked' && list.length>=membership.limit){join.focus({preventScroll:true});join.click();}
+      if(checkpoint==='decline')workspacePreparation.onVisible(async ()=>{
+        await Promise.allSettled(view.getAnimations().map(animation=>animation.finished));
+        if(invitation.isConnected)decline();
+      });
+    }
+  }
+  if(blocked){
+    $('add').setAttribute('aria-disabled','true');
+    if(list.length<membership.limit){$('accessMsg').className='hint';$('accessMsg').textContent=blocked;}
+  }else $('add').onclick=()=>back('create');
+  $('exit').onclick=()=>{
+    modal('Sign out?','<p>End the current demo session on this device.</p><div class="dialog-actions"><button id="confirmExit" class="primary">Sign out</button><button id="cancel" class="secondary">Cancel</button></div>');
+    $('confirmExit').onclick=()=>back('end-session');
+    $('cancel').onclick=closeModal;
+  };
 }
 function choose(){loadDirectory(()=>{
   const list=businesses();
-  mount(list.length?'Choose a business':'Create your first organization',list.length?'Pick the business you want to open, or create a new one.':'Your account has no businesses yet. Create one to open your workspace.',
-    list.map((org,i)=>'<button class="business" data-business="'+i+'"><span class="avatar">'+h(org.name.split(/\s+/).map(x=>x[0]).slice(0,2).join(''))+'</span><span class="grow"><strong>'+h(org.name)+'</strong><small>/org/'+h(org.slug)+'</small></span>'+icon('open')+'</button>').join('')+
-    '<div class="stack compact"><button id="add" class="'+(list.length?'secondary':'primary')+'">'+icon('plus')+(state.draft?'Continue organization draft':'Add new organization')+'</button></div><p id="accessMsg" class="msg error" role="alert"></p><button id="exit" class="quiet return">Sign out</button>',2);
+  const invites=entryPreview?[]:workspaceInvitations.forEmail(owner()).filter(row=>workspaceInvitations.status(row)==='pending');
+  if(state.firstBusiness&&!invites.length&&!list.length){
+    state.firstBusiness=false;
+    save();
+    return navigate('create');
+  }
+  mountBusinessChooser(list,invites,Boolean(state.draft));
+  view.querySelectorAll('[data-invitation]').forEach(card=>{
+    const row=invites.find(inv=>inv.token===card.dataset.invitation);
+    card.querySelector('[data-answer=join]').onclick=()=>{
+      state.invitation=row.token;save();
+      const name=read('localStorage','mavam.profile.'+owner(),'');
+      if(!name&&!businesses().length)return navigate('invitation');
+      joinInvitation(row,name);
+    };
+    card.querySelector('[data-answer=decline]').onclick=()=>declineInvitation(row);
+  });
   view.querySelectorAll('[data-business]').forEach(button=>button.onclick=()=>{
     if(fault('access')){$('accessMsg').textContent='Access to this business is unavailable. Choose another business or contact its owner.';button.disabled=true;return;}
     state.selected=list[Number(button.dataset.business)];navigate('workspace');
@@ -243,7 +393,7 @@ function prepareCreate(){
   if(!state.draft || state.draft.account!==accountKey())state.draft={...blankDraft(),account:accountKey()};
   save();loadDirectory(()=>{
     const committed=records.find(org=>org.id===state.draft.id && org.account===accountKey());
-    if(committed){state.selected=committed;state.draft=null;navigate('success');}
+    if(committed){state.selected=committed;state.draft=null;enterCreatedBusiness();}
     else createForm();
   });
 }
@@ -263,13 +413,13 @@ function suggest(slug){
 }
 function createForm(failed=false, conflictingAddress=false){
   const d=state.draft;
-  mount('Create organization','Give your business a name and web address. You’ll become its Owner.',`
-    <form id="create" novalidate><label for="name">Organization name</label><div class="field"><input id="name" value="${h(d.name)}" autocomplete="organization" aria-describedby="nameHint"></div><p id="nameHint" class="field-help" role="status">You can change the name later.</p>
+  mount('Create business','Give your business a name and web address. You will become its Owner.',`
+    <form id="create" novalidate><label for="name">Business name</label><div class="field"><input id="name" value="${h(d.name)}" autocomplete="organization" aria-describedby="nameHint"></div><p id="nameHint" class="field-help" role="status">You can change the name later.</p>
     <label class="fieldrow" for="slug">Web address</label><div class="field"><span class="prefix">/org/</span><input id="slug" value="${h(d.slug)}" autocapitalize="none" spellcheck="false" aria-describedby="addressMsg warning"></div>
     <div class="address-help"><p id="addressMsg" class="field-help" role="status">Choose a unique address for your business.</p><button type="button" id="suggest" hidden>Use suggestion</button></div>
-    <p class="note" id="warning">${icon('notice')}Your web address is permanent. It appears in the links you share and can’t be changed later.</p>
+    <p class="note" id="warning">${icon('notice')}Your web address is permanent. It appears in the links you share and cannot be changed later.</p>
     <p class="msg error" id="createMsg" role="alert">${failed?'Nothing was created. Your details are saved here. Check your connection and try again.':''}</p>
-    <div class="stack"><button class="primary" id="save">${failed?'Try again':'Create organization'}</button><button class="secondary" type="button" id="back">${icon('back')}Back to your businesses</button></div></form>`,2);
+    <div class="stack"><button class="primary" id="save">${failed?'Try again':'Create business'}</button><button class="secondary" type="button" id="back">${icon('back')}Back to your businesses</button></div></form>`,2);
   const name=$('name'),slug=$('slug'),addressMsg=$('addressMsg'),suggestion=$('suggest'),submit=$('save');
   const nameHelp=$('nameHint');
   const nameHint=nameHelp.textContent, addressHint=addressMsg.textContent;
@@ -300,7 +450,7 @@ function createForm(failed=false, conflictingAddress=false){
       feedback(slug,addressMsg,addressHint);
       suggestion.hidden=true;
     }
-    save();$('createMsg').textContent='';submit.textContent='Create organization';
+    save();$('createMsg').textContent='';submit.textContent='Create business';
   }
   name.oninput=()=>edit(true);
   slug.oninput=()=>edit(false);
@@ -317,11 +467,11 @@ function createForm(failed=false, conflictingAddress=false){
     }catch{
       if(revision!==rev)return;
       busy=false;submit.disabled=false;name.readOnly=wasReadOnly;slug.readOnly=wasReadOnly;$('back').disabled=false;
-      $('createMsg').textContent='We couldn’t check this address. Please try again.';
+      $('createMsg').textContent='We could not check this address. Please try again.';
       return;
     }
     if(revision!==rev)return;
-    const nameIssue=!d.name.trim()?'Enter the organization name.':d.name.trim().length>100?'Use 100 characters or fewer.':'';
+    const nameIssue=!d.name.trim()?'Enter the business name.':d.name.trim().length>100?'Use 100 characters or fewer.':'';
     const addressIssue=slugIssue(d.slug);
     feedback(name,nameHelp,nameIssue||nameHint,nameIssue?'error':'');
     showAddressResult(addressIssue);
@@ -329,9 +479,9 @@ function createForm(failed=false, conflictingAddress=false){
       busy=false;name.readOnly=wasReadOnly;slug.readOnly=wasReadOnly;submit.disabled=false;$('back').disabled=false;
       (nameIssue?name:slug).focus();return;
     }
-    view.querySelector('h1').textContent='Creating organization';
-    view.querySelector('.intro').textContent='We’re setting up '+d.name.trim()+'. Please keep this page open.';
-    submit.innerHTML=icon('spinner',true)+'Creating organization…';
+    view.querySelector('h1').textContent='Creating business';
+    view.querySelector('.intro').textContent='We are setting up '+d.name.trim()+'. Please keep this page open.';
+    submit.innerHTML=icon('spinner',true)+'Creating business...';
     const org={name:d.name.trim(),slug:d.slug,account:accountKey(),id:d.id,role:'Owner'};
     await delay(650);if(rev!==revision)return;
     if(Date.now()>=state.until){expire();return;}
@@ -343,10 +493,10 @@ function createForm(failed=false, conflictingAddress=false){
       if(fault('responseLost')){
         busy=false;createForm(true);
         $('name').readOnly=true;$('slug').readOnly=true;
-        $('createMsg').textContent='The confirmation timed out. Try again to check whether the organization was created.';
+        $('createMsg').textContent='The confirmation timed out. Try again to check whether the business was created.';
         return;
       }
-      state.selected=org;state.draft=null;navigate('success');
+      state.selected=org;state.draft=null;enterCreatedBusiness(true);
     }catch(error){
       if(rev!==revision)return;
       busy=false;
@@ -355,9 +505,30 @@ function createForm(failed=false, conflictingAddress=false){
     }
   };
 }
+function enterCreatedBusiness(newlyCreated=false){
+  if(entryPreview)return navigate('success');
+  save();
+  if(newBusinessDemo)write('sessionStorage',newBusinessDemoKey,state.selected);
+  workspacePreparation.queue(state.selected,newlyCreated);
+  navigate('success');
+}
+function openBusiness(org){
+  sessionStorage.setItem('mavam.setup.chooser','login');
+  workspacePreparation.clear();
+  if(org.invitation){
+    const row=workspaceInvitations.find(org.invitation);
+    if(workspaceInvitations.status(row)!=='active'||row.user.email.toLowerCase()!==owner())return navigate('choose');
+    sessionStorage.setItem('mavam.setup.workspace',JSON.stringify({id:row.slug,name:row.name,role:'Member',invitation:row.token}));
+    const next='#/'+workspaceInvitations.destination(row);
+    if(!workspacePreparation.guard(org,next,'portal','login'))workspacePreparation.navigatePage('../index.html?'+new URLSearchParams({workspace:row.slug})+next);
+    return;
+  }
+  workspacePreparation.openMerchant(org,'login');
+}
 function result(){
   const org=state.selected,created=state.page==='success';
-  mount(created?'You’re all set':org.name,created?h(org.name)+' is ready. You’re its Owner. Your other organizations are unchanged.':'Your demo workspace is open.',
+  if(!entryPreview && !created)return openBusiness(org);
+  mount(created?'You’re all set':org.name,created?h(org.name)+' is ready. You are its Owner. Your other businesses are unchanged.':'Your demo workspace is open.',
     '<div class="details"><strong>'+h(org.name)+'</strong><small>/org/'+h(org.slug)+'</small><small>'+h(org.role)+'</small></div><div class="stack">'+(created?'<button id="open" class="primary">Open organization</button>':'')+
     '<button class="secondary" id="list">'+icon('back')+'Back to your businesses</button></div>'+(created?'':'<button id="exit" class="quiet return">Sign out</button>'),2);
   if(created)$('open').onclick=()=>navigate('workspace');else $('exit').onclick=signOut;
@@ -366,16 +537,18 @@ function result(){
 const cases={
   'Email & passkey':[['login','Start at sign-in'],['send','Email delivery failed'],['offline','Offline, then reconnect'],['unavailable','Unknown or unavailable account'],['rate','Too many code requests'],['key','Passkey success or cancel'],['keyMissing','No registered passkey'],['keyUnsupported','Passkey unsupported'],['keyTimeout','Passkey timeout'],['keyCancelled','Passkey cancelled']],
   'Verification':[['code','New verification code'],['wrong','Incorrect code'],['expired','Expired code'],['locked','Too many incorrect attempts'],['resend','Resend failed'],['verify','Verification service unavailable']],
+  'Invitations':[['invite','Invited person · New user'],['invite-existing','Invited person · Existing businesses']],
   'Businesses':[['single','One business'],['empty','No businesses yet'],['multi','Multiple businesses'],['directory','Business list failed'],['access','Business access revoked']],
-  'Organization':[['blank','Empty form'],['ready','Available web address'],['taken','Address already taken'],['reserved','Reserved address'],['invalid','Invalid web address'],['race','Address claimed during creation'],['create','Creation failed, then retry'],['responseLost','Confirmation timed out after creation'],['session','Session expired with a draft']]
+  'Business creation':[['blank','Empty form'],['ready','Available web address'],['taken','Address already taken'],['reserved','Reserved address'],['invalid','Invalid web address'],['race','Address claimed during creation'],['create','Creation failed, then retry'],['responseLost','Confirmation timed out after creation'],['session','Session expired with a draft']]
 };
-$('scenarios').onclick=()=>{
+function openScenarioPreview(){
   if(busy)return;
-  modal('Demo scenarios','<p>Explore a sample account or jump to an edge case. Code delivery and passkeys are simulated. New organizations are saved in this browser.</p><label for="case">Starting state</label><select id="case">'+Object.entries(cases).map(([g,opts])=>'<optgroup label="'+g+'">'+opts.map(([id,label])=>'<option value="'+id+'">'+label+'</option>').join('')+'</optgroup>').join('')+'</select><div class="dialog-actions"><button id="run" class="primary">Open scenario</button><button id="cancel" class="secondary">Cancel</button></div>');
+  modal('Demo scenarios','<p>Explore a sample account or jump to an edge case. Code delivery and passkeys are simulated. New businesses are saved in this browser.</p><label for="case">Starting state</label><select id="case">'+Object.entries(cases).map(([g,opts])=>'<optgroup label="'+g+'">'+opts.map(([id,label])=>'<option value="'+id+'">'+label+'</option>').join('')+'</optgroup>').join('')+'</select><div class="dialog-actions"><button id="run" class="primary">Open scenario</button><button id="cancel" class="secondary">Cancel</button></div>');
   $('cancel').onclick=closeModal;$('run').onclick=()=>launch($('case').value);
-};
+}
 async function launch(id){
   closeModal();
+  if(id==='invite'||id==='invite-existing'){location.assign('index.html?journey='+(id==='invite'?'invited-person':'invited-existing'));return;}
   const group=Object.keys(cases).find(g=>cases[g].some(item=>item[0]===id));
   const demoAccount='rina@rinasglow.id';
   state={...fresh(),identity:demoAccount,remember:false,profile:'sample',until:0};
@@ -424,8 +597,8 @@ function updateVideoPlayback() {
 }
 reducedMotion.addEventListener('change', updateVideoPlayback);
 updateVideoPlayback();
-try{history.replaceState({mavamPage:state.page},'');}catch{}
-setInterval(()=>{if(secured.has(state.page)&&Date.now()>=state.until)expire();},1000);
+try{history.replaceState({...history.state,mavamPage:state.page},'');}catch{}
+setInterval(()=>{if(previewParams.get('journey')!=='onboarding-chooser'&&secured.has(state.page)&&Date.now()>=state.until)expire();},1000);
 // Drive library examples through the same field and buttons used during sign-in.
 function showCodePreview(example) {
   const input = $('code');
@@ -445,7 +618,23 @@ function showCodePreview(example) {
   if (example === 'partial') input.focus();
   if (example === 'wrong' || example === 'verify') $('check').click();
 }
-if (entryPreview) {
+if(sharedSignIn){
+  const key=parent!==window && window.name==='mavam-onboarding-walkthrough'?'mavam.walkthrough.onboarding':'mavam.task3.v1';
+  const journey=read('sessionStorage',key,null);
+  if(!journey){workspacePreparation.navigatePage('../Onboarding/index.html#guide');}
+  else{
+    state=fresh();
+    state.identity=journey.email || state.identity;
+    if(journey.journey==='new')progressLabels=Object.values(uninvitedEmailSteps);
+    login(method=>{
+      write('sessionStorage',key+'.entry',{journey:journey.journey,identity:state.identity,method});
+      workspacePreparation.navigatePage('../Onboarding/index.html#resume-signin');
+    });
+    $('loginMsg').textContent=sessionStorage.getItem(key+'.entry-notice')||'';
+  }
+} else if(previewParams.get('journey')==='onboarding-chooser'){
+  onboardingChooser();
+} else if (entryPreview) {
   const requested=previewParams.get('entry-example');
   const scenario=Object.values(cases).some(items=>items.some(([id])=>id===requested))?requested:'login';
   if(previewParams.get('layout')==='form') {
@@ -455,8 +644,60 @@ if (entryPreview) {
   launch(scenario).then(()=>{
     showCodePreview(previewParams.get('code-preview'));
     if(previewParams.get('dialog')==='passkey')$('passkey')?.click();
-    if(previewParams.get('dialog')==='scenarios')$('scenarios').click();
+    if(previewParams.get('dialog')==='scenarios')openScenarioPreview();
   });
+} else if(['invited-person','invited-existing'].includes(previewParams.get('journey')) && !history.state?.inviteDemoStarted) {
+  startInvitedPerson(previewParams.get('checkpoint') || 'signin',previewParams.get('journey')==='invited-existing');
 } else {
-  render();
+  if(previewParams.get('journey')==='verified-entry' && !history.state?.verifiedEntryConsumed){
+    const handoff=read('sessionStorage','mavam.onboarding.verified-entry',null);
+    sessionStorage.removeItem('mavam.onboarding.verified-entry');
+    state=fresh();
+    if(handoff && Date.now()-handoff.time<MIN){
+      state.identity=handoff.email;
+      state.profile='empty';
+      state.until=Date.now()+30*MIN;
+      state.invitation=handoff.token;
+      state.page=handoff.token?'invitation':'choose';
+    }
+    save();
+    history.replaceState({mavamPage:state.page,verifiedEntryConsumed:true},'',location.protocol==='file:'?location.href:location.pathname);
+  }
+  const incoming=previewParams.get('invitation');
+  if(incoming && (!history.state?.inviteConsumed || state.invitation!==incoming)){
+    const row=workspaceInvitations.find(incoming);
+    if(!state.until || state.until<=Date.now()){
+      state={...fresh(),profile:'empty',identity:row?.user.email||''};
+    }
+    state.invitation=incoming;state.firstBusiness=false;state.page='invitation-mail';save();
+    history.replaceState({mavamPage:state.page,inviteConsumed:true},'',location.protocol==='file:'?location.href:location.pathname);
+  }
+  const recovery=previewParams.get('preparation-action');
+  const firstBusiness=previewParams.get('journey')==='first-business' && !history.state?.entryConsumed;
+  const createOrganization=previewParams.get('journey')==='create-organization' && !history.state?.entryConsumed;
+  if(recovery||firstBusiness||createOrganization){
+    if(location.protocol==='file:' || newBusinessDemo){
+      history.replaceState({...history.state,entryConsumed:true},'');
+    } else history.replaceState(null,'',location.pathname);
+  }
+  if(firstBusiness||createOrganization){
+    state={...fresh(),identity:'pilot.owner@example.com',profile:'empty',firstBusiness,createAfterSignIn:createOrganization};
+    if(newBusinessDemo){
+      const step=previewParams.get('checkpoint');
+      if(step==='verify'){newCode();state.page='verify';}
+      if(step==='create'||step==='created'){
+        state.until=Date.now()+30*MIN;
+        state.createAfterSignIn=false;
+        state.page=step==='create'?'create':'success';
+        if(step==='created'){
+          state.selected=read('sessionStorage',newBusinessDemoKey,newBusinessExample);
+          workspacePreparation.queue(state.selected,true);
+        }
+      }
+    }
+    save();
+  }
+  if(recovery==='signout')signOut();
+  else if(recovery==='choose')navigate(state.until>Date.now()?'choose':'login');
+  else render();
 }

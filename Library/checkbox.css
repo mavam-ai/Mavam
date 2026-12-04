@@ -1,0 +1,18 @@
+.ds-check{appearance:none;position:relative;width:var(--size-16);height:var(--size-16);min-width:var(--size-16);vertical-align:middle;margin:0;padding:0;border:0;border-radius:var(--radius-4);background:none;cursor:pointer}
+.ds-check::before{content:"";position:absolute;inset:var(--spacing-1);border:var(--stroke-1-5) solid var(--input);border-radius:var(--radius-4)}
+.ds-check:is(:checked,:indeterminate)::before{inset:0;border:0;background:var(--primary)}
+.ds-check:is(:checked,:indeterminate)::after{content:"";position:absolute;inset:0;background:var(--primary-foreground);mask:var(--check-icon) center/var(--size-14) no-repeat;pointer-events:none}
+.ds-check:checked{--check-icon:url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE0IiB2aWV3Qm94PSIwIDAgMTQgMTQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJMdWNpZGUgLyBjaGVjayI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xMS4yNTQyIDMuMDg3NTZDMTEuNDgyIDIuODU5NzUgMTEuODUxMyAyLjg1OTc1IDEyLjA3OTEgMy4wODc1NkMxMi4zMDY5IDMuMzE1MzYgMTIuMzA2OSAzLjY4NDYyIDEyLjA3OTEgMy45MTI0M0w1LjY2MjQzIDEwLjMyOTFDNS40MzQ2MiAxMC41NTY5IDUuMDY1MzYgMTAuNTU2OSA0LjgzNzU2IDEwLjMyOTFMMS45MjA4OSA3LjQxMjQzQzEuNjkzMDggNy4xODQ2MiAxLjY5MzA4IDYuODE1MzYgMS45MjA4OSA2LjU4NzU2QzIuMTQ4NyA2LjM1OTc1IDIuNTE3OTUgNi4zNTk3NSAyLjc0NTc2IDYuNTg3NTZMNS4yNDk5OSA5LjA5MTc5TDExLjI1NDIgMy4wODc1NloiIGZpbGw9IndoaXRlIi8+CjwvZz4KPC9zdmc+Cg==")}
+.ds-check:indeterminate{--check-icon:url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE0IiBoZWlnaHQ9IjE0IiB2aWV3Qm94PSIwIDAgMTQgMTQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJMdWNpZGUgLyBtaW51cyI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xMS4wODMzIDYuNDE2NjdDMTEuNDA1NSA2LjQxNjY3IDExLjY2NjcgNi42Nzc4MyAxMS42NjY3IDdDMTEuNjY2NyA3LjMyMjE3IDExLjQwNTUgNy41ODMzMyAxMS4wODMzIDcuNTgzMzNIMi45MTY2N0MyLjU5NDUgNy41ODMzMyAyLjMzMzMzIDcuMzIyMTcgMi4zMzMzMyA3QzIuMzMzMzMgNi42Nzc4MyAyLjU5NDUgNi40MTY2NyAyLjkxNjY3IDYuNDE2NjdIMTEuMDgzM1oiIGZpbGw9IndoaXRlIi8+CjwvZz4KPC9zdmc+Cg==")}
+.ds-check:focus-visible,.ds-check[data-state=focus]{outline:none}
+.ds-check[aria-invalid=true]::before{border-color:var(--destructive)}
+.ds-check:disabled{opacity:.5;cursor:default}
+.ds-check:is(:hover,[data-state="hover"]):where(:enabled:not(:root[data-choice-keyboard] :focus-visible,[data-state="focus"],[aria-invalid="true"])):not(:checked,:indeterminate)::before,
+:is(.choice-options,.connect-account-choices,.account-list) label:hover .ds-check:enabled:not(:root[data-choice-keyboard] :focus-visible,:checked,:indeterminate)::before { border-color:var(--input-strong); }
+.ds-check:enabled:is(:hover,[data-state="hover"]):is(:checked,:indeterminate):where(:not(:root[data-choice-keyboard] :focus-visible,[data-state="focus"],[aria-invalid="true"]))::before,
+:is(.choice-options,.connect-account-choices,.account-list) label:hover .ds-check:enabled:is(:checked,:indeterminate):not(:root[data-choice-keyboard] :focus-visible)::before { background-color:var(--primary-strong); }
+
+:root[data-choice-keyboard] .ds-check:focus-visible::before {
+  outline:var(--stroke-1) solid transparent;
+  box-shadow:0 0 0 var(--size-1) var(--ring), 0 0 0 var(--size-3) var(--color-blue-200);
+}

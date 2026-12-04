@@ -1,13 +1,19 @@
 html.directory-connect,html.directory-connect body{background:transparent}
 .directory-connect #main{padding:0}
-.provider-connect-dialog[data-slot=dialog-content]{width:min(var(--size-480),calc(100% - var(--spacing-xl)));max-width:none;gap:var(--spacing-lg)}
-.provider-connect-dialog [data-slot=dialog-header]{display:flex;align-items:center;flex-direction:row;gap:var(--spacing-sm);padding-right:var(--spacing-lg);text-align:left}
-.provider-connect-dialog [data-slot=dialog-header]>:first-child{flex:none;background:var(--secondary);border-radius:var(--radius-md)}
-.provider-connect-dialog [data-slot=dialog-title]{font:500 var(--type-length-18)/var(--type-length-24) var(--font-sans)}
-.provider-connect-dialog [data-slot=dialog-description],.connect-note,.connect-success p{color:var(--muted-foreground);font:400 var(--type-length-14)/var(--type-length-20) var(--font-sans)}
-.provider-connect-dialog .connect-step{display:grid;gap:var(--spacing-sm);min-width:0;outline:none}
-.connect-step fieldset,.connect-progress,.connect-scopes,.connect-success{display:grid;gap:var(--spacing-xs);min-width:0}
-.connect-step legend{margin-bottom:var(--spacing-xs);font-weight:500}
+.provider-connect-dialog[data-slot=dialog-content]{width:min(520px,calc(100% - var(--spacing-xl)));max-width:none;padding:0;gap:0;overflow:hidden;display:flex;flex-direction:column}
+.provider-connect-dialog [data-slot=dialog-header]{display:flex;align-items:center;flex-direction:row;gap:var(--spacing-md);padding:var(--spacing-xl) var(--spacing-3xl) var(--spacing-lg) var(--spacing-xl);text-align:left}
+.provider-connect-dialog [data-slot=dialog-header]>[data-logo-key]{flex:none;width:var(--size-80);height:var(--size-80);border-radius:var(--radius-xl);background-color:var(--background)!important;box-shadow:none}
+.provider-connect-dialog [data-slot=dialog-header]>[data-logo-key="grab"]{width:calc(2 * var(--size-80));height:calc(2 * var(--size-80))}
+.provider-connect-dialog [data-slot=dialog-header]>div{min-width:0;overflow-wrap:anywhere}
+.provider-connect-dialog [data-slot=dialog-title]{font:500 var(--type-length-20)/var(--type-length-24) var(--font-sans);letter-spacing:-.5px}
+.provider-connect-dialog [data-slot=dialog-description],.connect-success p,.connect-access-detail{color:var(--muted-foreground);font:400 var(--type-length-14)/var(--type-length-20) var(--font-sans)}
+.provider-connect-dialog [data-slot=dialog-description]{margin-top:var(--spacing-2xs)}
+.provider-connect-dialog .connect-step{min-width:0;overflow:auto;overscroll-behavior:contain;padding:0 var(--spacing-xl) var(--spacing-xl);outline:none}
+.connect-step fieldset,.connect-progress,.connect-success{min-width:0}
+.connect-step legend,.connect-permissions h3{margin:0 0 var(--spacing-xs);font:500 var(--type-length-16)/var(--type-length-20) var(--font-sans);letter-spacing:-.5px}
+.connect-permissions,.connect-progress{background:var(--background);padding:var(--spacing-md);border-radius:var(--radius-xl)}
+.connect-permissions p{margin:0;font-size:var(--type-length-14);line-height:var(--type-length-20)}
+.connect-permissions .connect-access-detail{margin-top:var(--spacing-2xs)}
 .connect-account-list{display:grid;gap:var(--spacing-sm);padding:var(--spacing-sm);border-radius:var(--radius-2xl);background:var(--background)}
 .connect-account{position:relative;isolation:isolate;display:flex;align-items:center;gap:var(--spacing-sm);min-width:0;min-height:calc(var(--size-36) * 2);padding:var(--spacing-sm) var(--spacing-md) var(--spacing-sm) var(--spacing-xl);border-radius:var(--radius-xl);cursor:pointer;background:var(--card);box-shadow:var(--shadow-4)}
 .connect-account-avatar{display:grid;place-items:center;flex:none;width:var(--size-32);height:var(--size-32);border-radius:var(--radius-full);background:color-mix(in srgb,var(--primary) 15%,var(--card));color:var(--primary);font-size:var(--type-length-10);font-weight:500}
@@ -16,24 +22,48 @@ html.directory-connect,html.directory-connect body{background:transparent}
 .connect-account-copy small{display:block;color:var(--muted-foreground);font:400 var(--type-length-12)/var(--type-length-16) var(--font-sans)}
 .connect-account .ds-radio{flex:none}
 @media(hover:hover){
-  .connect-account:hover:not(:focus-within)::before{content:"";position:absolute;inset:var(--spacing-2xs);z-index:-1;pointer-events:none;border-radius:var(--radius-12);background:color-mix(in srgb,var(--primary) 7%,var(--card))}
+  .connect-account:not(:has(input[type=checkbox])):hover:not(:focus-within)::before{content:"";position:absolute;inset:var(--spacing-2xs);z-index:-1;pointer-events:none;border-radius:var(--radius-12);background:color-mix(in srgb,var(--primary) 7%,var(--card))}
 }
-.connect-scopes{padding:var(--spacing-sm);border-radius:var(--radius-md)}
-.connect-scopes{background:var(--secondary)}.connect-scopes code{overflow-wrap:anywhere}
-.connect-scopes li,.connect-progress li{display:flex;align-items:center;gap:var(--spacing-xs)}
-.connect-scopes svg,.connect-progress svg,.connect-progress li>span{width:var(--size-16);height:var(--size-16);flex:none}
-.connect-step svg{color:var(--badge-success-foreground-secondary)}
+.connect-scopes{display:flex;flex-wrap:wrap;gap:var(--spacing-6);margin:var(--spacing-sm) 0 0;padding:0;list-style:none}
+.connect-scopes li{display:inline-flex;align-items:center;gap:var(--spacing-2xs);max-width:100%;min-width:0;padding:var(--spacing-2xs) var(--spacing-xs);border-radius:var(--radius-md);background:var(--badge-success-background-secondary);color:var(--badge-success-foreground-secondary)}
+.connect-scopes code{overflow-wrap:anywhere;font:400 var(--type-length-12)/var(--type-length-16) var(--font-mono)}
+.connect-check,.connect-progress li>span{width:var(--size-16);height:var(--size-16);flex:none}
+.connect-progress{display:grid;gap:var(--spacing-sm);list-style:none;margin:0}
+.connect-progress li{display:flex;align-items:center;gap:var(--spacing-xs)}
 .connect-progress [data-phase=complete],.connect-progress [data-phase=pending]{color:var(--muted-foreground)}
 .connect-progress li>span{border:var(--stroke-1) solid var(--border);border-radius:var(--radius-full)}
 .connect-progress [data-phase=current]>span{border-color:var(--input);border-top-color:var(--primary);animation:connect-spin .8s linear infinite}
 @keyframes connect-spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.connect-progress [data-phase=current]>span{animation:none}}
-.connect-success{justify-items:center;text-align:center;padding:var(--spacing-md);border-radius:var(--radius-2xl);background:var(--background)}
-.connect-success svg{width:var(--size-36);height:var(--size-36);border:var(--stroke-2) solid currentColor;border-radius:var(--radius-full);padding:var(--spacing-2xs)}
-.connect-success strong{font-weight:500}
-
-.provider-connect-dialog [data-logo-key="grab"]{width:var(--size-80);height:var(--size-80)}
-.provider-connect-dialog [data-slot=dialog-footer]:has(.connect-demo-note){flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-end}
-.connect-demo-note{display:inline-flex;align-items:center;gap:var(--spacing-2xs);margin-inline-end:auto;padding:0;min-height:var(--size-24);background:transparent;color:var(--muted-foreground);font:400 var(--type-length-12)/var(--type-length-16) var(--font-sans);cursor:help}
-.connect-demo-note .help-trigger{pointer-events:none}
-.connect-demo-note:is(:hover,:focus-visible) .help-trigger{color:var(--muted-foreground)}
+.connect-success{display:grid;justify-items:center;text-align:center;gap:var(--spacing-2xs);padding:var(--spacing-xl) var(--spacing-md);border-radius:var(--radius-xl);background:var(--background)}
+.connect-success strong{font:500 var(--type-length-20)/var(--type-length-24) var(--font-sans);letter-spacing:-.5px}
+.connect-success p{margin:0}
+.connect-mark{display:grid;place-items:center;position:relative;width:108px;height:76px;margin-bottom:var(--spacing-xs);color:var(--badge-success-foreground-secondary);animation:connect-arrive .24s ease-out both}
+.connect-medallion{display:grid;place-items:center;width:var(--size-56);height:var(--size-56);border-radius:var(--radius-full);background:var(--badge-success-background-secondary)}
+.connect-success-check{width:var(--size-36);height:var(--size-36)}
+.connect-sparks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@keyframes connect-arrive{from{opacity:0;transform:translateY(4px) scale(.94)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.connect-mark,.connect-progress [data-phase=current]>span{animation:none}}
+.provider-connect-dialog [data-slot=dialog-footer]{flex:none;display:flex;align-items:center;justify-content:flex-end;flex-direction:row;gap:var(--spacing-xs);margin:0;padding:var(--spacing-md) var(--spacing-xl);border-top:1px solid var(--border);background:var(--card)}
+.provider-connect-dialog .connect-help{margin-inline-end:auto;width:auto;min-width:0;flex:0 1 auto;gap:var(--spacing-6);min-height:var(--size-32);height:auto;border-radius:var(--radius-md);font:400 var(--type-length-12)/var(--type-length-16) var(--font-sans);text-align:left}
+.connect-help-label{color:var(--muted-foreground)}
+.connect-help-copy{max-width:min(300px,calc(100vw - 32px));overflow-wrap:anywhere}
+.connect-help::before{flex:none}
+.connect-help-paragraphs{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--spacing-xs)}
+.connect-help-paragraphs p{margin:0}
+@media(max-width:480px){.provider-connect-dialog [data-slot=dialog-header]{padding-left:var(--spacing-md);gap:var(--spacing-sm)}.provider-connect-dialog .connect-step,.provider-connect-dialog [data-slot=dialog-footer]{padding-inline:var(--spacing-md)}}
+.setup-invite #screen > [data-testid="invite-user"],.setup-invite #page-breadcrumb{display:none}
+.provider-connect-dialog .connect-demo-select{display:grid;gap:var(--spacing-6);margin-top:var(--spacing-md);color:var(--muted-foreground);font-weight:400}
+.connect-demo-select select{width:100%;height:var(--size-36);padding-inline:var(--spacing-sm);border:1px solid var(--input);border-radius:var(--radius-md);background:var(--input-background);color:var(--foreground);font:inherit}
+.connect-demo-select select:focus-visible,.connect-account input:not(.ds-check):focus-visible{outline:2px solid var(--ring);outline-offset:0}
+.connect-account-choices{padding:0;background:transparent}
+.connect-account-choices .connect-account{
+  display:grid;grid-template-columns:16px minmax(0,1fr);align-content:center;align-items:start;
+  padding:var(--spacing-sm) var(--spacing-md);background:var(--background);box-shadow:none;
+}
+.connect-account-choices .ds-check{margin-top:calc((var(--type-length-20) - var(--size-16)) / 2)}
+.connect-account-choices .ds-check:focus-visible{box-shadow:none!important}
+@media(hover:hover){
+  .connect-account-choices .connect-account:has(input:enabled):hover{background:var(--secondary)}
+}
+.connect-account:has(input:disabled){cursor:default}
+.connect-account:has(input:disabled) .connect-account-copy{opacity:.5}

@@ -1,0 +1,74 @@
+@import url("../Library/foundations.css");
+@import url("../merchant-pages/page-headings.css");
+.lender-shell {
+  --lender-accent:#302476;
+  --font-sans:Onest,Arial,sans-serif;
+  --foreground:var(--ink);
+  /* In the onboarding shell, --muted is used for secondary text. */
+  --muted:var(--muted-foreground,#707084);
+  background:var(--background,var(--ground));
+  min-height:100dvh;
+  isolation:isolate;
+}
+.lender-shell .sidebar {
+  z-index:2;
+  padding:0;
+  border:0;
+  height:100dvh;
+  background:var(--card,var(--surface));
+  box-shadow:var(--shadow-3);
+}
+.lender-shell .nav-list {padding:var(--spacing-xs) var(--spacing-2xs)}
+.lender-shell .nav-item {
+  height:var(--size-36);gap:var(--spacing-xs);
+  padding:0 var(--spacing-xs) 0 var(--spacing-10);border-radius:var(--radius-sm);
+  font:400 var(--type-length-14)/var(--type-length-20) var(--font-sans);
+}
+.lender-shell .nav-item.active,.lender-shell .nav-item.active:hover {background:var(--paint-ededf5);color:var(--lender-accent)}
+.lender-shell .nav-item.active svg {color:inherit}
+.lender-shell .nav-bottom {padding:var(--spacing-sm);border-top:var(--stroke-1) solid var(--border)}
+.lender-shell .content {min-width:0;max-width:none;padding:0;container-type:inline-size;background:var(--background,var(--ground))}
+.lender-shell .content-inner {background:var(--background,var(--ground))}
+.lender-shell .content-inner {width:100%;max-width:var(--size-1216);margin:auto;padding:var(--spacing-2xl) var(--spacing-28)}
+.lender-shell .content-inner:has(.portfolio-frame) {display:flex;flex-direction:column;max-width:none;height:100dvh;min-height:0;padding:0}
+.lender-shell .page-title {margin-bottom:var(--spacing-xl)}
+.lender-shell .page-title p {margin-top:var(--spacing-xs);max-width:none}
+.portfolio-frame {display:block;width:100%;min-height:0;flex:1;border:0;background:var(--background,var(--ground))}
+@container (max-width:600px){.lender-shell .content-inner:not(:has(.portfolio-frame)){padding:var(--spacing-lg) var(--spacing-md) var(--spacing-2xl)}}
+@media(min-width:701px){
+  .lender-shell {display:grid;grid-template-columns:var(--size-262) minmax(0,1fr)}
+  .lender-shell .sidebar,.lender-shell .sidebar.mobile-open {display:flex;position:sticky;inset:0 auto auto;width:auto}
+  .lender-shell .sidebar.mobile-open::before,.lender-shell .content-inner>.mobile-toggle {display:none}
+}
+@media(max-width:700px){
+  .lender-shell {display:block}
+  .lender-shell .sidebar.mobile-open {width:min(var(--size-262),85vw)}
+  .lender-shell .sidebar.mobile-open::before {left:min(var(--size-262),85vw)}
+  .lender-shell .content-inner>.mobile-toggle {flex:none;margin-bottom:var(--spacing-sm)}
+  .lender-shell .content-inner:has(.portfolio-frame)>.mobile-toggle {margin:var(--spacing-sm) var(--spacing-md) 0}
+}
+.lender-shell .side-head {display:flex;align-items:center;height:var(--size-57);padding:0 var(--spacing-xs);border-bottom:var(--stroke-1) solid var(--border)}
+.lender-shell .lender-switch {position:relative;display:flex;align-items:center;gap:10px;width:100%;height:auto;padding:8px;border:0;border-radius:8px;box-shadow:none;background:transparent;color:var(--ink);text-align:left}
+.lender-switch:has(select):hover {background:var(--ground)}
+.lender-switch>span {display:block;flex:1}
+.lender-switch strong,.lender-switch small {display:block}
+.lender-switch strong {font-size:14px;font-weight:500}
+.lender-switch small {margin-top:2px;font-size:12px;font-weight:400;color:var(--muted)}
+.lender-shell .portfolio-empty {display:grid;justify-items:center;text-align:center;padding:var(--spacing-3xl) var(--spacing-lg)}
+.portfolio-empty credit-file-art {display:block;width:min(100%,216px);height:136px;margin-bottom:var(--spacing-md)}
+.portfolio-empty canvas {display:block;width:100%;height:100%}
+.portfolio-empty h2 {margin:0}
+.portfolio-empty p {max-width:46ch;margin:8px 0 0;color:var(--muted);font:400 var(--type-length-14)/var(--type-length-20) var(--font-sans)}
+
+.lender-switch select {position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;border-radius:inherit;appearance:none;background:transparent;color:transparent;cursor:pointer}
+.lender-switch select:focus-visible {outline-color:var(--lender-accent)}
+.lender-switch option {color:var(--ink);font:400 14px/20px Onest,sans-serif}
+@supports (appearance:base-select) {
+  .lender-switch select,.lender-switch select::picker(select) {appearance:base-select}
+  .lender-switch select::picker-icon {display:none}
+  .lender-switch select::picker(select) {margin-top:4px;padding:4px;border:1px solid var(--line);border-radius:10px;background:var(--surface);box-shadow:var(--shadow-2)}
+  .lender-switch option {padding:8px;border-radius:6px;cursor:pointer}
+  .lender-switch option:is(:hover,:focus-visible) {background:var(--field)}
+  .lender-switch option:checked {color:var(--lender-accent)}
+  .lender-switch option::checkmark {order:1;margin-left:auto}
+}
